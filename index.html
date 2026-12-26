@@ -274,3 +274,461 @@ input[type=range].s-range::-webkit-slider-thumb{-webkit-appearance:none;width:22
 @media(max-width:760px){.nav-links,.icon-btn.size-btn .lbl,.iqd-pill{display:none}.form-grid,.pay-options,.footer-grid{grid-template-columns:1fr}.fit-card{grid-template-columns:96px 1fr}.search-box input{width:155px}}
 </style>
 </head>
+<body>
+<div class="preloader" id="preloader"><div style="text-align:center"><div class="pre-mark">ن</div><div style="font-size:1.35rem;font-weight:900">نَـسِـيج | NASEEJ 3D</div><div class="pre-bar"><span></span></div></div></div>
+
+<button class="floating-size-handle" onclick="openDrawer('sizePanel')"><span>📏</span><span class="handle-label">حدد مقاسك</span><span class="handle-size" id="handleSize">M</span></button>
+
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#top" class="brand"><div class="brand-icon">ن</div><div class="brand-text"><span>نَـسِـيج</span><small>NASEEJ 3D</small></div></a>
+    <ul class="nav-links">
+      <li><a href="#collection">التشكيلة</a></li>
+      <li><button onclick="openModal('sizeGuideModal')">جدول المقاسات</button></li>
+      <li><button onclick="openModal('adminModal')">+ إضافة قطعة</button></li>
+      <li><a href="#features">المزايا</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span class="iqd-pill">العملة: د.ع</span>
+      <button class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()" title="الوضع الليلي/النهاري">🌙</button>
+      <button class="icon-btn" onclick="openDrawer('wishPanel')" title="المفضلة"><span>♡</span><span class="badge-count" id="wishBadge">0</span></button>
+      <button class="icon-btn size-btn" onclick="openDrawer('sizePanel')"><span>📏</span><span class="lbl">المقاس</span><span class="size-pill-sm" id="navSize">M</span></button>
+      <button class="icon-btn" onclick="openDrawer('cartPanel')" title="السلة"><span>🛍️</span><span class="badge-count" id="cartBadge">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge"><span class="dot"></span><span>دوران 360° تفاعلي + حاسبة وزن وطول ذكية + بالدينار العراقي د.ع</span></div>
+        <h1 class="hero-title">ملابس عصرية<br/>تُلفّ معك من <span class="gradient-word">كل الاتجاهات</span></h1>
+        <p class="hero-desc">امسك بأي قطعة ولفّها أماماً وخلفاً ومن الجوانب بحرية تامة، وأدخل طولك ووزنك في اللوحة الجانبية لاكتشاف مقاسك المثالي من <strong>XS</strong> حتى <strong>XXL</strong>. التوصيل متوفر لجميع محافظات العراق.</p>
+        <div class="hero-ctas">
+          <a href="#collection" class="btn btn-primary">تصفّح التشكيلة ←</a>
+          <button class="btn btn-emerald" onclick="openDrawer('sizePanel')">📏 احسب مقاسك الآن</button>
+          <button class="btn btn-outline" onclick="openModal('adminModal')">+ أضف قطعة</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>360°</strong><span>معاينة كاملة</span></div>
+          <div class="stat"><strong>6 مقاسات</strong><span>XS حتى XXL</span></div>
+          <div class="stat"><strong id="statProductsCount">10 قطع</strong><span>بالدينار العراقي د.ع</span></div>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <div class="aurora"></div>
+        <div class="stage-top"><span class="stage-pill"><span class="spin-ico">🧭</span> استوديو 3D حيّ</span><span class="stage-pill" id="heroName">هودي أوفرسايز نسيج</span></div>
+        <div class="hero-viewport" id="hero3DStage"></div>
+        <div class="drag-hint">↔ اسحب للفّ القطعة من كل الاتجاهات ↕</div>
+        <div class="stage-bottom">
+          <div class="swatch-row" id="heroSwatches"></div>
+          <div style="display:flex;gap:.32rem;flex-wrap:wrap">
+            <button class="mini-tab active" onclick="switchHero(0,this)">هودي</button>
+            <button class="mini-tab" onclick="switchHero(2,this)">جاكيت</button>
+            <button class="mini-tab" onclick="switchHero(3,this)">فستان</button>
+            <button class="mini-tab" onclick="switchHero(7,this)">بليزر</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee"><div class="marquee-track">
+    <span class="marquee-item"><b>✦</b> جميع الأسعار بالدينار العراقي (د.ع)</span>
+    <span class="marquee-item"><b>✦</b> جميع المقاسات XS – XXL</span>
+    <span class="marquee-item"><b>✦</b> دوران 3D تفاعلي 360°</span>
+    <span class="marquee-item"><b>✦</b> كود خصم 15%: NASEEJ15</span>
+    <span class="marquee-item"><b>✦</b> توصيل مجاني فوق 75,000 د.ع</span>
+    <span class="marquee-item"><b>✦</b> توصيل لجميع محافظات العراق</span>
+    <span class="marquee-item"><b>✦</b> جميع الأسعار بالدينار العراقي (د.ع)</span>
+    <span class="marquee-item"><b>✦</b> جميع المقاسات XS – XXL</span>
+    <span class="marquee-item"><b>✦</b> دوران 3D تفاعلي 360°</span>
+    <span class="marquee-item"><b>✦</b> كود خصم 15%: NASEEJ15</span>
+    <span class="marquee-item"><b>✦</b> توصيل مجاني فوق 75,000 د.ع</span>
+    <span class="marquee-item"><b>✦</b> توصيل لجميع محافظات العراق</span>
+  </div></div>
+
+  <section class="section" id="collection">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">✦ التشكيلة الكاملة</div><h2 class="section-title">اختر قطعتك ولفّها بحرّية</h2></div>
+        <p class="section-sub">اضغط واسحب على أي قطعة لتدويرها أو افتحها في <strong>استوديو 360°</strong> لتفحّص كل التفاصيل والألوان.</p>
+      </div>
+      <div class="fit-banner reveal">
+        <div class="fit-banner-left">
+          <div class="fit-banner-ico" id="bannerSize">M</div>
+          <div><strong id="bannerTitle">مقاسك المقترح: M</strong><br/><span style="font-size:.84rem;color:var(--ink-soft)" id="bannerSub"></span></div>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn btn-outline" style="padding:.58rem 1rem;font-size:.84rem" onclick="openModal('sizeGuideModal')">جدول المقاسات</button>
+          <button class="btn btn-emerald" style="padding:.58rem 1.15rem;font-size:.84rem" onclick="openDrawer('sizePanel')">تعديل الطول والوزن</button>
+        </div>
+      </div>
+      <div class="toolbar reveal">
+        <div class="filter-pills" id="filterPills">
+          <button class="filter-pill active" data-cat="all">الكل</button>
+          <button class="filter-pill" data-cat="هودي">هودي وكنزات</button>
+          <button class="filter-pill" data-cat="تيشيرت">تيشيرت وقمصان</button>
+          <button class="filter-pill" data-cat="جاكيت">جاكيت وبليزر</button>
+          <button class="filter-pill" data-cat="فستان">فساتين</button>
+          <button class="filter-pill" data-cat="بنطال">بناطيل</button>
+        </div>
+        <div class="search-sort">
+          <div class="search-box"><span>🔍</span><input id="searchInput" placeholder="ابحث عن قطعة..."/></div>
+          <select class="sort-select" id="sortSelect"><option value="featured">الأكثر تميّزاً</option><option value="price-asc">الأقل سعراً</option><option value="price-desc">الأعلى سعراً</option><option value="rating">الأعلى تقييماً</option></select>
+        </div>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal"><div><div class="eyebrow">✦ مزايا المتجر</div><h2 class="section-title">كل ما تحتاجه في متجر واحد</h2></div></div>
+      <div class="features-grid">
+        <div class="feature-card reveal"><div class="f-ico" style="background:rgba(224,79,51,.12);color:var(--accent)">🔄</div><h3>دوران 3D من كل الاتجاهات</h3><p>تحكم بالماوس واللمس مع تكبير وتصغير وتبديل ألوان القماش فوراً.</p></div>
+        <div class="feature-card reveal"><div class="f-ico" style="background:rgba(14,124,107,.12);color:var(--emerald)">📏</div><h3>المقاس بالوزن والطول</h3><p>حساب فوري مع مجسّم يتغيّر أمامك وتمييز تلقائي لمقاسك بكل المنتجات.</p></div>
+        <div class="feature-card reveal"><div class="f-ico" style="background:rgba(200,155,43,.14);color:var(--gold)">➕</div><h3>إضافة ملابس جديدة</h3><p>أضف قطعاً بالدينار العراقي وتظهر فوراً في المتجر بنموذج ثلاثي الأبعاد.</p></div>
+        <div class="feature-card reveal"><div class="f-ico" style="background:rgba(90,100,120,.12);color:var(--ink)">🚚</div><h3>توصيل لكل العراق</h3><p>عند الاستلام أو زين كاش أو بطاقة، وتوصيل مجاني فوق 75,000 د.ع.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="brand" style="color:#fff;margin-bottom:.8rem"><div class="brand-icon">ن</div><div class="brand-text"><span>نَـسِـيج</span><small style="color:var(--gold)">NASEEJ 3D</small></div></div><p style="font-size:.88rem;opacity:.75">متجر أزياء تفاعلي ثلاثي الأبعاد بأسعار بالدينار العراقي فقط وتوصيل لجميع محافظات العراق.</p></div>
+      <div><h4>التسوق</h4><ul><li><a href="#collection">جميع المنتجات</a></li><li><button onclick="openDrawer('sizePanel')">حاسبة المقاس</button></li><li><button onclick="openModal('sizeGuideModal')">جدول المقاسات</button></li></ul></div>
+      <div><h4>أدواتك</h4><ul><li><button onclick="openDrawer('wishPanel')">المفضلة</button></li><li><button onclick="openDrawer('cartPanel')">سلة التسوق</button></li><li><button onclick="openModal('adminModal')">+ إضافة قطعة</button></li></ul></div>
+      <div><h4>خصم 15%</h4><p style="font-size:.85rem;margin-bottom:.65rem">الكود: <strong style="color:var(--gold)">NASEEJ15</strong></p><form style="display:flex;gap:.4rem" onsubmit="event.preventDefault();toast('🎉 تم الاشتراك! الكود: NASEEJ15','success');this.reset()"><input required type="email" placeholder="بريدك الإلكتروني" style="flex:1;height:40px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;padding:0 .9rem;outline:none"/><button class="btn btn-primary" style="padding:0 1rem;height:40px;font-size:.82rem">اشترك</button></form></div>
+    </div>
+    <div class="footer-bot"><span>© 2025 متجر نَـسِـيج — الأسعار بالدينار العراقي (د.ع)</span><span>توصيل لجميع محافظات العراق</span></div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<aside class="side-panel from-right" id="sizePanel">
+  <div class="panel-head"><h2>📏 حاسبة المقاس الذكي</h2><button class="close-btn" onclick="closeAll()">×</button></div>
+  <div class="panel-body">
+    <div class="fit-card">
+      <div class="sil-stage"><svg viewBox="0 0 120 180" width="90" height="148"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#20C4A5"/><stop offset="100%" stop-color="#E04F33"/></linearGradient></defs><line x1="8" y1="164" x2="112" y2="164" stroke="rgba(255,255,255,.24)"/><g id="silBody" transform="translate(60,96)"><circle cx="0" cy="-62" r="13" fill="url(#sg)"/><path d="M-24,-43 C-24,-48 24,-48 24,-43 L28,8 L18,12 L15,62 L4,62 L2,16 L-2,16 L-4,62 L-15,62 L-18,12 L-28,8 Z" fill="url(#sg)"/><line x1="-26" y1="-22" x2="26" y2="-22" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 2" opacity=".7"/></g></svg></div>
+      <div>
+        <div style="font-size:.74rem;opacity:.72;font-weight:700">مقاسك المثالي</div>
+        <div style="display:flex;align-items:center;gap:.5rem;margin:.2rem 0"><span class="fit-size-badge" id="calcSize">M</span><div><div style="color:#6CE4CA;font-weight:800;font-size:.8rem" id="calcConf"></div><div style="font-size:.7rem;opacity:.75" id="calcNote"></div></div></div>
+        <p style="font-size:.76rem;opacity:.85" id="calcTip"></p><div id="calcMeasures"></div>
+      </div>
+    </div>
+    <div><div class="ctrl-label"><span>الفئة</span></div><div class="seg-group two" id="genderSeg"><button class="seg-btn active" data-v="men" onclick="setGender('men')">رجالي / يونيسكس</button><button class="seg-btn" data-v="women" onclick="setGender('women')">نسائي</button></div></div>
+    <div><div class="ctrl-label"><span>📐 الطول</span><span class="val-pill"><input type="number" id="hNum" min="140" max="210" value="174"/><small>سم</small></span></div><input type="range" class="s-range" id="hRange" min="140" max="210" value="174"/></div>
+    <div><div class="ctrl-label"><span>⚖️ الوزن</span><span class="val-pill"><input type="number" id="wNum" min="40" max="140" value="72"/><small>كجم</small></span></div><input type="range" class="s-range" id="wRange" min="40" max="140" value="72"/></div>
+    <div><div class="ctrl-label"><span>القَصّة المفضّلة</span></div><div class="seg-group" id="fitSeg"><button class="seg-btn" data-v="slim" onclick="setFitPref('slim')">ضيق</button><button class="seg-btn active" data-v="regular" onclick="setFitPref('regular')">عادي</button><button class="seg-btn" data-v="oversized" onclick="setFitPref('oversized')">أوفرسايز</button></div></div>
+    <div><div class="ctrl-label"><span>✨ مقترحة بمقاس <b id="recTitle" style="color:var(--emerald)">M</b></span></div><div id="recList" style="display:flex;flex-direction:column;gap:.55rem"></div></div>
+  </div>
+  <div class="panel-foot"><button class="btn btn-emerald" style="width:100%" onclick="applyFitToStore()">✓ تطبيق المقاس (<span id="applySz">M</span>) على المتجر</button></div>
+</aside>
+
+<aside class="side-panel from-left" id="cartPanel">
+  <div class="panel-head"><h2>🛍️ سلة التسوق</h2><button class="close-btn" onclick="closeAll()">×</button></div>
+  <div class="panel-body">
+    <div class="ship-box"><div style="font-size:.82rem;font-weight:700" id="shipText"></div><div class="ship-track"><div class="ship-fill" id="shipFill"></div></div></div>
+    <div id="cartList" style="display:flex;flex-direction:column;gap:.75rem"></div>
+  </div>
+  <div class="panel-foot">
+    <div class="promo-row"><input id="promoInput" placeholder="كود الخصم (NASEEJ15)"/><button class="btn btn-dark" style="padding:0 1rem;height:40px;font-size:.82rem;border-radius:11px" onclick="applyPromo()">تطبيق</button></div>
+    <div class="sum-row"><span>المجموع الفرعي</span><strong id="cSub">0 د.ع</strong></div>
+    <div class="sum-row" id="cDiscRow" style="display:none;color:var(--emerald)"><span>خصم 15%</span><strong id="cDisc">0 د.ع</strong></div>
+    <div class="sum-row"><span>التوصيل</span><strong id="cShip">0 د.ع</strong></div>
+    <div class="sum-row total"><span>الإجمالي</span><strong id="cTotal">0 د.ع</strong></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:.8rem" onclick="openCheckout()">متابعة الدفع وإتمام الطلب ←</button>
+  </div>
+</aside>
+
+<aside class="side-panel from-left" id="wishPanel">
+  <div class="panel-head"><h2>♥ قائمة المفضلة</h2><button class="close-btn" onclick="closeAll()">×</button></div>
+  <div class="panel-body" id="wishList"></div>
+</aside>
+
+<div class="modal" id="studioModal">
+  <div class="modal-card studio-card">
+    <div class="studio-stage" id="studioStage">
+      <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:5;flex-wrap:wrap;gap:.4rem">
+        <div style="display:flex;gap:.4rem;align-items:center"><span class="stage-pill"><span class="spin-ico">🧭</span> استوديو 360°</span><span style="font-size:.74rem;font-weight:700;direction:ltr" id="angleRead">X:0° Y:0°</span></div>
+        <div style="display:flex;gap:.3rem"><button class="ang-btn" onclick="setStudioTheme('dark')">🌙</button><button class="ang-btn" onclick="setStudioTheme('light')">☀️</button><button class="ang-btn" onclick="setStudioTheme('emerald')">🌿</button></div>
+      </div>
+      <div class="studio-vp" id="studioVp"></div>
+      <div class="studio-ctrl">
+        <div style="display:flex;gap:.28rem;flex-wrap:wrap"><button class="ang-btn" onclick="studioView(0,-6)">أمام</button><button class="ang-btn" onclick="studioView(180,-6)">خلف</button><button class="ang-btn" onclick="studioView(90,-4)">يمين</button><button class="ang-btn" onclick="studioView(-90,-4)">يسار</button><button class="ang-btn" onclick="studioView(35,28)">علوي</button></div>
+        <div style="display:flex;gap:.4rem;align-items:center"><button class="ang-btn" id="autoRotBtn" onclick="toggleStudioRot()">🔄 تلقائي: تشغيل</button><input type="range" id="studioZoom" min="0.7" max="1.38" step="0.02" value="1.06" style="width:74px"/></div>
+      </div>
+    </div>
+    <div class="studio-info">
+      <div style="display:flex;justify-content:space-between;gap:.5rem"><div><div class="eyebrow" id="stCat"></div><h2 style="font-size:1.4rem;font-weight:900" id="stTitle"></h2></div><button class="close-btn" onclick="closeAll()">×</button></div>
+      <div style="display:flex;align-items:baseline;gap:.6rem"><strong style="font-size:1.6rem;color:var(--accent)" id="stPrice"></strong><span style="text-decoration:line-through;color:var(--ink-muted)" id="stOld"></span></div>
+      <p style="font-size:.88rem;color:var(--ink-soft)" id="stDesc"></p>
+      <div style="padding:.65rem .9rem;border-radius:14px;background:var(--emerald-soft);display:flex;justify-content:space-between;font-size:.84rem"><span>📏 مقاسك المناسب: <strong id="stFit" style="color:var(--emerald)">M</strong></span><button style="color:var(--emerald);font-weight:800;text-decoration:underline" onclick="openDrawer('sizePanel')">تعديل</button></div>
+      <div><div class="sizes-label"><span>اختر اللون:</span><strong id="stColName"></strong></div><div class="card-swatches" id="stSwatches"></div></div>
+      <div><div class="sizes-label"><span>المقاس (XS – XXL):</span><span class="fit-ok">✓ مناسب لك</span></div><div class="sizes-row" id="stSizes"></div></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:auto" id="stAddBtn">أضف للسلة 🛍️</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="checkoutModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem"><h2 style="font-size:1.3rem;font-weight:900">💳 إتمام الطلب</h2><button class="close-btn" onclick="closeAll()">×</button></div>
+    <form id="checkoutForm" onsubmit="submitOrder(event)">
+      <div class="form-grid">
+        <div class="field"><label>الاسم الكامل</label><input required id="coName" placeholder="علي حسين"/></div>
+        <div class="field"><label>رقم الهاتف</label><input required id="coPhone" placeholder="07XXXXXXXXX"/></div>
+        <div class="field"><label>المحافظة</label><input required id="coCity" placeholder="بغداد / أربيل / البصرة"/></div>
+        <div class="field"><label>أقرب نقطة دالة</label><input required id="coAddr" placeholder="العنوان بالتفصيل"/></div>
+        <div class="field full"><label>طريقة الدفع</label><div class="pay-options" id="payOpts"><button type="button" class="pay-opt active" data-p="الدفع عند الاستلام">💵 عند الاستلام</button><button type="button" class="pay-opt" data-p="زين كاش">📱 زين كاش</button><button type="button" class="pay-opt" data-p="ماستر / فيزا">💳 ماستر / فيزا</button></div></div>
+      </div>
+      <div style="background:var(--bg);padding:.9rem 1rem;border-radius:16px;margin:1rem 0;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700">المبلغ المستحق:</span><strong style="font-size:1.3rem;color:var(--accent)" id="coTotal">0 د.ع</strong></div>
+      <button type="submit" class="btn btn-emerald" style="width:100%">تأكيد الطلب ✓</button>
+    </form>
+    <div id="receiptView" style="display:none" class="receipt-box"><div class="receipt-ico">✓</div><h3 style="font-size:1.35rem;font-weight:900">تم استلام طلبك بنجاح!</h3><p style="color:var(--ink-soft);font-size:.9rem" id="receiptDetails"></p><div style="background:var(--bg);padding:.65rem 1.2rem;border-radius:12px;font-weight:900" id="receiptCode"></div><button class="btn btn-primary" onclick="closeAll()">العودة للتسوق</button></div>
+  </div>
+</div>
+
+<div class="modal" id="adminModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem"><h2 style="font-size:1.25rem;font-weight:900">➕ إضافة قطعة ملابس جديدة (3D)</h2><button class="close-btn" onclick="closeAll()">×</button></div>
+    <form onsubmit="addCustomProduct(event)">
+      <div class="form-grid">
+        <div class="field full"><label>اسم القطعة</label><input required id="adName" placeholder="هودي كشميري فاخر"/></div>
+        <div class="field"><label>التصنيف</label><select id="adCat"><option value="هودي">هودي وكنزات</option><option value="تيشيرت">تيشيرت وقمصان</option><option value="جاكيت">جاكيت وبليزر</option><option value="فستان">فساتين</option><option value="بنطال">بناطيل</option></select></div>
+        <div class="field"><label>النموذج 3D</label><select id="adType"><option value="hoodie">هودي</option><option value="tshirt">تيشيرت</option><option value="jacket">جاكيت</option><option value="dress">فستان</option><option value="shirt">قميص</option><option value="pants">بنطال</option><option value="knit">كنزة صوف</option><option value="blazer">بليزر</option></select></div>
+        <div class="field"><label>السعر (د.ع)</label><input required type="number" min="1000" step="500" id="adPrice" value="45000"/></div>
+        <div class="field"><label>الفئة</label><select id="adGender"><option value="men">رجالي / يونيسكس</option><option value="women">نسائي</option></select></div>
+        <div class="field"><label>اللون الرئيسي</label><input type="color" id="adColor1" value="#1E5F54" style="height:44px;padding:4px"/></div>
+        <div class="field"><label>لون بديل</label><input type="color" id="adColor2" value="#C85338" style="height:44px;padding:4px"/></div>
+        <div class="field full"><label>وصف مختصر</label><textarea id="adDesc" rows="2">خامة قطنية فاخرة متوفرة بجميع المقاسات من XS إلى XXL.</textarea></div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:1rem">نشر القطعة في المتجر 3D ✓</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="sizeGuideModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><h2 style="font-size:1.25rem;font-weight:900">📐 جدول المقاسات (XS – XXL)</h2><button class="close-btn" onclick="closeAll()">×</button></div>
+    <table class="size-table" id="sizeGuideTable"><thead><tr><th>المقاس</th><th>الطول (سم)</th><th>الوزن (كجم)</th><th>الصدر (سم)</th><th>الأكتاف (سم)</th></tr></thead><tbody></tbody></table>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+const FREE_SHIP=75000,SHIP_FEE=5000,ALL_SIZES=['XS','S','M','L','XL','XXL'];
+let uid=1;
+const fmt=n=>`${Math.round(Number(n)||0).toLocaleString('en-US')} د.ع`;
+const shade=(hex,pct)=>{let c=hex.replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');const n=parseInt(c,16),cl=v=>Math.max(0,Math.min(255,v));return'#'+((1<<24)+(cl((n>>16)+Math.round(2.55*pct))<<16)+(cl(((n>>8)&255)+Math.round(2.55*pct))<<8)+cl((n&255)+Math.round(2.55*pct))).toString(16).slice(1)};
+const inkOn=hex=>{let c=hex.replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');return(parseInt(c.substr(0,2),16)*299+parseInt(c.substr(2,2),16)*587+parseInt(c.substr(4,2),16)*114)/1000>=150?'#181B22':'#FAF6EE'};
+
+function gDef(t){
+  const m={
+    hoodie:{b:'M92,40 C102,14 158,14 168,40 L185,54 C205,62 220,82 232,128 L244,198 L212,208 L194,126 L191,252 L69,252 L66,126 L48,208 L16,198 L28,128 C40,82 55,62 75,54 Z',a:(d,l,k)=>({f:`<path d="M69,235H191V252H69Z M16,198L48,208L51,192L20,183Z M244,198L212,208L209,192L240,183Z" fill="${d}" opacity=".55"/><path d="M90,42C104,76 156,76 170,42C158,20 102,20 90,42Z" fill="${d}" opacity=".65"/><path d="M116,66L114,116M144,66L146,118" stroke="${k}" stroke-width="3.2" stroke-linecap="round"/><path d="M84,172H176L185,222H75Z" fill="${d}" opacity=".28"/><text x="155" y="109" text-anchor="middle" fill="${k}" font-family="Cairo" font-weight="900" font-size="13">نسيج</text><rect x="142" y="114" width="26" height="2.5" rx="1" fill="#E04F33"/>`,b:`<path d="M88,42C96,108 164,108 172,42" stroke="${d}" stroke-width="4" fill="none" opacity=".45"/><rect x="88" y="122" width="84" height="72" rx="12" fill="none" stroke="${k}" stroke-width="2" opacity=".7"/><text x="130" y="156" text-anchor="middle" fill="${k}" font-family="Cairo" font-weight="900" font-size="22">نَـسِـيج</text><text x="130" y="177" text-anchor="middle" fill="#E04F33" font-family="Cairo" font-weight="800" font-size="10">NASEEJ 3D</text>`})},
+    tshirt:{b:'M96,42 C110,60 150,60 164,42 L202,56 L246,112 L208,138 L188,108 L188,252 L72,252 L72,108 L52,138 L14,112 L58,56 Z',a:(d,l,k)=>({f:`<path d="M96,42C110,68 150,68 164,42" stroke="${d}" stroke-width="11" fill="none"/><circle cx="156" cy="108" r="14" fill="none" stroke="${k}" stroke-width="1.8"/><text x="156" y="112" text-anchor="middle" fill="${k}" font-family="Cairo" font-weight="900" font-size="11">N</text>`,b:`<circle cx="130" cy="148" r="42" fill="none" stroke="${k}" stroke-width="2.5" opacity=".75"/><path d="M98,148H162" stroke="#E04F33" stroke-width="3"/><text x="130" y="138" text-anchor="middle" fill="${k}" font-family="Cairo" font-weight="900" font-size="15">01</text><text x="130" y="169" text-anchor="middle" fill="${k}" font-family="Cairo" font-weight="800" font-size="12">نسيج</text>`})},
+    jacket:{b:'M96,36 L164,36 L172,50 L204,60 C222,74 234,116 242,192 L208,202 L192,124 L192,248 L68,248 L68,124 L52,202 L18,192 C26,116 38,74 56,60 L88,50 Z',a:(d,l,k)=>({f:`<path d="M94,36H166L168,54H92Z M68,232H192V248H68Z" fill="${d}"/><line x1="130" y1="54" x2="130" y2="246" stroke="#CBD1DB" stroke-width="4.5"/><path d="M94,45H166 M68,240H192" stroke="#E8C97E" stroke-width="2"/><circle cx="158" cy="100" r="11" fill="#E04F33"/><text x="158" y="104" text-anchor="middle" fill="#fff" font-family="Cairo" font-weight="900" font-size="11">N</text>`,b:`<path d="M92,130H168L158,188H102Z" fill="none" stroke="#E8C97E" stroke-width="2.5"/><text x="130" y="164" text-anchor="middle" fill="${k}" font-family="Cairo" font-weight="900" font-size="18">نَسيج</text>`})},
+    dress:{b:'M98,28 L108,28 L112,68 C124,78 136,78 148,68 L152,28 L162,28 L174,80 L160,122 C188,162 214,218 224,264 L36,264 C46,218 72,162 100,122 L86,80 Z',a:d=>({f:`<path d="M98,118Q130,128 162,118L160,130Q130,139 100,130Z" fill="#C89B2B"/><rect x="122" y="119" width="16" height="13" rx="3" fill="#FFF3CF"/><path d="M108,132L78,262 M138,134L148,263 M100,130L52,262 M160,130L208,262" stroke="${d}" stroke-width="3" opacity=".28"/>`,b:`<path d="M130,74V260" stroke="${d}" stroke-width="2" stroke-dasharray="3 2" opacity=".5"/><path d="M130,126L104,112L108,138Z M130,126L156,112L152,138Z" fill="#E3BA54"/>`})},
+    shirt:{b:'M98,32 L130,44 L162,32 L176,48 L206,58 L244,188 L212,200 L188,124 L186,242 Q130,262 74,242 L72,124 L48,200 L16,188 L54,58 L84,48 Z',a:(d,l,k)=>({f:`<path d="M98,32L130,44L112,68L84,48Z M162,32L130,44L148,68L176,48Z" fill="${l}" stroke="${d}" stroke-width="1.2"/>${[76,108,140,172,204].map(y=>`<circle cx="130" cy="${y}" r="3" fill="${k}" opacity=".75"/>`).join('')}`,b:`<path d="M56,74H204" stroke="${d}" stroke-width="2" opacity=".4"/><path d="M130,74V248" stroke="${d}" stroke-width="2" opacity=".2"/>`})},
+    pants:{b:'M76,34 L184,34 L198,136 L206,258 L148,258 L130,118 L112,258 L54,258 L62,136 Z',a:(d,l,k)=>({f:`<rect x="76" y="34" width="108" height="20" fill="${d}" opacity=".42"/><circle cx="130" cy="44" r="4.5" fill="#C89B2B"/><rect x="64" y="142" width="24" height="44" rx="4" fill="${d}" opacity=".28"/><rect x="172" y="142" width="24" height="44" rx="4" fill="${d}" opacity=".28"/>`,b:`<path d="M86,74H118 M142,74H174" stroke="${k}" stroke-width="3" opacity=".55"/><rect x="150" y="36" width="22" height="14" rx="2" fill="#8B5A2B"/>`})},
+    knit:{b:'M94,40 C112,58 148,58 166,40 L204,58 C222,74 234,116 244,196 L210,206 L192,126 L188,248 L72,248 L68,126 L50,206 L16,196 C26,116 38,74 56,58 Z',a:d=>({f:`<path d="M94,40C112,68 148,68 166,40" stroke="${d}" stroke-width="13" fill="none"/>${[90,110,130,150,170].map(x=>`<path d="M${x},72Q${x+3},105 ${x},140Q${x-3},175 ${x},228" stroke="${d}" stroke-width="3.5" fill="none" opacity=".26"/>`).join('')}`,b:`<rect x="72" y="228" width="116" height="20" fill="${d}" opacity=".5"/>`})},
+    blazer:{b:'M94,32 L130,44 L166,32 L208,52 L242,196 L210,204 L190,118 L194,256 L66,256 L70,118 L50,204 L18,196 L52,52 Z',a:d=>({f:`<path d="M98,34L130,148L162,34Z" fill="#1A1D26"/><path d="M108,38L130,136L152,38Z" fill="#FAF7F0"/><path d="M94,32L130,148L88,92L76,66Z M166,32L130,148L172,92L184,66Z" fill="${d}"/><circle cx="114" cy="166" r="5" fill="#C89B2B"/><circle cx="146" cy="166" r="5" fill="#C89B2B"/><circle cx="114" cy="196" r="5" fill="#C89B2B"/><circle cx="146" cy="196" r="5" fill="#C89B2B"/>`,b:`<path d="M130,44V256" stroke="${d}" stroke-width="2.5" opacity=".45"/><rect x="116" y="54" width="28" height="7" rx="3" fill="#C89B2B"/>`})}
+  };
+  return m[t]||m.hoodie;
+}
+const thumbSVG=(t,c)=>{const def=gDef(t),a=def.a(shade(c,-24),shade(c,24),inkOn(c));return`<svg viewBox="0 0 260 280"><path d="${def.b}" fill="${c}" stroke="${shade(c,-26)}" stroke-width="2"/>${a.f}</svg>`};
+
+class Garment3D{
+  constructor(el,o={}){
+    this.el=el;this.uid='g'+(uid++);this.type=o.type||'hoodie';this.color=o.color||'#23262F';
+    this.scale=o.scale||1;this.layers=o.layers||12;this.thick=o.thick||2.5;
+    this.rx=o.rx??-6;this.ry=o.ry??-18;this.vx=0;this.vy=0;this.tx=null;this.ty=null;
+    this.auto=o.auto??false;this.speed=o.speed||.42;this.drag=false;this.onAngle=o.onAngle||null;
+    this.el.innerHTML='<div class="g3d-scene"><div class="g3d-shadow"></div><div class="g3d-rig"></div></div>';
+    this.scene=this.el.querySelector('.g3d-scene');this.shadow=this.el.querySelector('.g3d-shadow');this.rig=this.el.querySelector('.g3d-rig');
+    this.render();this.bind();this.apply();this.loop();
+  }
+  render(){
+    const def=gDef(this.type),d=shade(this.color,-26),dd=shade(this.color,-42),l=shade(this.color,26),a=def.a(d,l,inkOn(this.color)),half=((this.layers-1)*this.thick)/2,gf=this.uid+'_f',gb=this.uid+'_b';
+    let h=`<div class="g3d-layer g3d-face" style="transform:translateZ(${-half-.8}px) rotateY(180deg)"><svg viewBox="0 0 260 280"><defs><linearGradient id="${gb}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${l}"/><stop offset="50%" stop-color="${this.color}"/><stop offset="100%" stop-color="${d}"/></linearGradient></defs><path d="${def.b}" fill="url(#${gb})" stroke="${d}" stroke-width="1.4"/>${a.b}</svg></div>`;
+    for(let i=0;i<this.layers;i++){const z=-half+i*this.thick,t=i/(this.layers-1);h+=`<div class="g3d-layer" style="transform:translateZ(${z.toFixed(1)}px) scale(${(1+Math.sin(t*Math.PI)*.024).toFixed(3)})"><svg viewBox="0 0 260 280"><path d="${def.b}" fill="${Math.abs(t-.5)>.36?d:dd}" stroke="${dd}" stroke-width="1"/></svg></div>`}
+    h+=`<div class="g3d-layer g3d-face" style="transform:translateZ(${half+.8}px)"><svg viewBox="0 0 260 280"><defs><linearGradient id="${gf}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${l}"/><stop offset="48%" stop-color="${this.color}"/><stop offset="100%" stop-color="${d}"/></linearGradient></defs><path d="${def.b}" fill="url(#${gf})" stroke="${d}" stroke-width="1.4"/>${a.f}</svg></div><div class="g3d-layer" style="transform:translateZ(${half+1.4}px)"><div class="g3d-sheen"></div></div>`;
+    this.rig.innerHTML=h;this.sheen=this.rig.querySelector('.g3d-sheen');
+  }
+  setModel(t,c){this.type=t;if(c)this.color=c;this.render()}
+  setColor(c){this.color=c;this.render()}
+  setScale(s){this.scale=s;this.apply()}
+  setView(y,x){this.auto=false;this.ty=y;this.tx=x;this.vx=this.vy=0}
+  bind(){
+    this.scene.addEventListener('pointerdown',e=>{e.stopPropagation();this.scene.setPointerCapture(e.pointerId);this.drag=true;this.tx=this.ty=null;this.lx=e.clientX;this.ly=e.clientY;this.vx=this.vy=0;this.rig.classList.add('dragging')});
+    this.scene.addEventListener('pointermove',e=>{if(!this.drag)return;e.preventDefault();const dx=e.clientX-this.lx,dy=e.clientY-this.ly;this.lx=e.clientX;this.ly=e.clientY;this.vy=dx*.65;this.vx=-dy*.48;this.ry+=this.vy;this.rx=Math.max(-68,Math.min(68,this.rx+this.vx));this.apply()});
+    const end=()=>{this.drag=false;this.rig.classList.remove('dragging')};
+    this.scene.addEventListener('pointerup',end);this.scene.addEventListener('pointercancel',end);
+    this.scene.addEventListener('dblclick',()=>this.setView(-16,-6));
+  }
+  apply(){
+    this.rig.style.transform=`scale(${this.scale}) rotateX(${this.rx.toFixed(1)}deg) rotateY(${this.ry.toFixed(1)}deg)`;
+    const c=Math.abs(Math.cos(this.ry*Math.PI/180));
+    this.shadow.style.width=`${(80+c*95)*this.scale}px`;this.shadow.style.opacity=`${.3+c*.25}`;
+    if(this.sheen)this.sheen.style.background=`radial-gradient(circle at ${50+Math.sin(this.ry*Math.PI/180)*42}% 30%,rgba(255,255,255,.44),transparent 56%)`;
+    if(this.onAngle)this.onAngle(Math.round(this.rx),((Math.round(this.ry)%360)+360)%360);
+  }
+  loop(){
+    const tick=()=>{if(!this.drag){if(this.ty!==null){this.ry+=(this.ty-this.ry)*.12;this.rx+=(this.tx-this.rx)*.12;if(Math.abs(this.ty-this.ry)<.2&&Math.abs(this.tx-this.rx)<.2){this.ry=this.ty;this.rx=this.tx;this.tx=this.ty=null}this.apply()}else if(Math.abs(this.vy)>.06||Math.abs(this.vx)>.06){this.ry+=this.vy;this.rx=Math.max(-68,Math.min(68,this.rx+this.vx));this.vy*=.94;this.vx*=.92;this.apply()}else if(this.auto){this.ry+=this.speed;this.apply()}}this.raf=requestAnimationFrame(tick)};
+    this.raf=requestAnimationFrame(tick);
+  }
+  destroy(){cancelAnimationFrame(this.raf)}
+}
+
+const DEFAULT_PRODUCTS=[
+  {id:'p1',name:'هودي أوفرسايز نَـسِـيج',cat:'هودي',type:'hoodie',gender:'men',price:45000,old:58000,rating:4.9,rev:412,badge:'الأكثر مبيعاً',bt:'sale',dark:true,desc:'قطن ثقيل 420 GSM ببطانة ناعمة وطباعة خلفية فاخرة.',colors:[{n:'فحمي',h:'#23262F'},{n:'مرجاني',h:'#D95338'},{n:'زمردي',h:'#146B5C'},{n:'رملي',h:'#C9B79C'}]},
+  {id:'p2',name:'تيشيرت بوكسي إيديشن 01',cat:'تيشيرت',type:'tshirt',gender:'men',price:22000,old:29000,rating:4.8,rev:289,badge:'جديد',bt:'new',dark:false,desc:'قطن طبيعي 100% بأكتاف منسدلة وطباعة ظهر عصرية.',colors:[{n:'عاجي',h:'#EFECE6'},{n:'أزرق ليلي',h:'#1F3A5F'},{n:'زيتوني',h:'#4B5B3F'},{n:'برغندي',h:'#7A263A'}]},
+  {id:'p3',name:'جاكيت بومبر ستوديو',cat:'جاكيت',type:'jacket',gender:'men',price:68000,old:82000,rating:4.9,rev:196,badge:'فاخر',bt:'lux',dark:true,desc:'مقاوم للرياح بسحاب معدني وتفاصيل ذهبية راقية.',colors:[{n:'أخضر غابات',h:'#1B4B43'},{n:'أوبسيديان',h:'#1D202A'},{n:'عنابي',h:'#6B1F2E'},{n:'كراميل',h:'#9E6B43'}]},
+  {id:'p4',name:'فستان ميدي حريري بليسيه',cat:'فستان',type:'dress',gender:'women',price:62000,old:75000,rating:5.0,rev:334,badge:'حصري',bt:'lux',dark:false,desc:'تصميم انسيابي بحزام خصر ذهبي وفيونكة خلفية.',colors:[{n:'مرجاني داكن',h:'#B83A3A'},{n:'زمردي',h:'#0F6B5D'},{n:'كحلي',h:'#1F2C4C'},{n:'شامبين',h:'#CBB193'}]},
+  {id:'p5',name:'قميص أوكسفورد كلاسيكي',cat:'تيشيرت',type:'shirt',gender:'men',price:34000,old:42000,rating:4.7,rev:158,badge:'خصم 19%',bt:'sale',dark:false,desc:'خامة أوكسفورد متينة تجمع بين الأناقة والراحة.',colors:[{n:'سماوي',h:'#7FA9C9'},{n:'أبيض لؤلؤي',h:'#F3F1EC'},{n:'نعناعي',h:'#8EB5A7'},{n:'أسود',h:'#262933'}]},
+  {id:'p6',name:'بنطال كارغو وايد ليغ',cat:'بنطال',type:'pants',gender:'men',price:38000,old:47000,rating:4.8,rev:241,badge:'جديد',bt:'new',dark:true,desc:'بنطال واسع مريح بجيوب عملية وحياكة مزدوجة.',colors:[{n:'كاكي',h:'#A59476'},{n:'فحمي',h:'#2B2E36'},{n:'زيتي',h:'#44503B'}]},
+  {id:'p7',name:'كنزة صوف مضلّعة دافئة',cat:'هودي',type:'knit',gender:'women',price:40000,old:50000,rating:4.9,rev:205,badge:'مميز',bt:'sale',dark:false,desc:'نسيج صوفي فائق النعومة بنقشة تضليع كلاسيكية.',colors:[{n:'طيني دافئ',h:'#B86248'},{n:'كريمي',h:'#E5DCCB'},{n:'فيروزي',h:'#235B63'}]},
+  {id:'p8',name:'بليزر مزدوج الأزرار',cat:'جاكيت',type:'blazer',gender:'men',price:79000,old:95000,rating:4.9,rev:127,badge:'فاخر',bt:'lux',dark:true,desc:'قصة هندسية حادة وأزرار ذهبية أنيقة مع فتحة ظهر.',colors:[{n:'كحلي ملكي',h:'#1B2845'},{n:'فحمي',h:'#242730'},{n:'زمردي داكن',h:'#134A42'}]},
+  {id:'p9',name:'فستان سهرة زمردي ملكي',cat:'فستان',type:'dress',gender:'women',price:72000,old:88000,rating:4.9,rev:174,badge:'جديد',bt:'new',dark:true,desc:'إطلالة مسائية ساحرة بطيّات أنيقة وخامة فاخرة.',colors:[{n:'زمردي ملكي',h:'#0E5C4E'},{n:'أسود',h:'#1E212B'},{n:'برغندي',h:'#6D1E32'}]},
+  {id:'p10',name:'هودي كابوتشينو قطن ثقيل',cat:'هودي',type:'hoodie',gender:'women',price:42000,old:52000,rating:4.8,rev:218,badge:'خصم 19%',bt:'sale',dark:false,desc:'دفء استثنائي وألوان هادئة للإطلالات اليومية.',colors:[{n:'كابوتشينو',h:'#9E7B60'},{n:'وردي مطفأ',h:'#B87A7E'},{n:'عاجي',h:'#EAE2D3'}]}
+];
+
+const customProds=JSON.parse(localStorage.getItem('naseej_iqd_custom')||'[]');
+let PRODUCTS=[...customProds,...DEFAULT_PRODUCTS];
+const state={height:174,weight:72,gender:'men',fitPref:'regular',recSize:'M',cat:'all',search:'',sort:'featured',promo:false,payMethod:'الدفع عند الاستلام',darkTheme:false,cart:JSON.parse(localStorage.getItem('naseej_iqd_cart')||'[]'),wish:JSON.parse(localStorage.getItem('naseej_iqd_wish')||'[]'),selCol:{},selSz:{}};
+const sp=JSON.parse(localStorage.getItem('naseej_iqd_prof')||'null');if(sp)Object.assign(state,sp);
+PRODUCTS.forEach(p=>{state.selCol[p.id]=0;state.selSz[p.id]=state.recSize});
+const save=()=>{localStorage.setItem('naseej_iqd_cart',JSON.stringify(state.cart));localStorage.setItem('naseej_iqd_wish',JSON.stringify(state.wish));localStorage.setItem('naseej_iqd_prof',JSON.stringify({height:state.height,weight:state.weight,gender:state.gender,fitPref:state.fitPref}))};
+
+function calcFit(){
+  const wt=state.gender==='men'?[52,62,72,83,95,110]:[46,54,62,72,84,98],ht=state.gender==='men'?[160,168,175,182,189,196]:[152,160,166,172,178,184];
+  const mp=(v,t)=>{if(v<=t[0])return 0;if(v>=t[5])return 5;for(let i=0;i<5;i++)if(v>=t[i]&&v<=t[i+1])return i+(v-t[i])/(t[i+1]-t[i]);return 2};
+  let sc=mp(state.weight,wt)*.68+mp(state.height,ht)*.32;
+  if(state.fitPref==='slim')sc-=.35;if(state.fitPref==='oversized')sc+=.55;
+  const idx=Math.max(0,Math.min(5,Math.round(sc))),size=ALL_SIZES[idx],bmi=state.weight/Math.pow(state.height/100,2);
+  return{size,conf:Math.round(97-Math.abs(sc-idx)*16),chest:Math.round((state.gender==='men'?88:80)+idx*6),shoulder:Math.round((state.gender==='men'?42:37)+idx*2.2),note:bmi<18.8?'بنية رشيقة':bmi>=25?'بنية ممتلئة/رياضية':'قوام متناسق',tip:`مقاس ${size} مثالي لطول ${state.height} سم ووزن ${state.weight} كجم.`};
+}
+function updateFitUI(pop=false){
+  const r=calcFit();state.recSize=r.size;
+  ['calcSize','navSize','handleSize','bannerSize','recTitle','applySz','stFit'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=r.size});
+  document.getElementById('calcConf').textContent=`تطابق ${r.conf}%`;document.getElementById('calcNote').textContent=r.note;document.getElementById('calcTip').textContent=r.tip;
+  document.getElementById('calcMeasures').innerHTML=`<span class="m-chip">الصدر: ${r.chest} سم</span><span class="m-chip">الأكتاف: ${r.shoulder} سم</span>`;
+  document.getElementById('bannerTitle').textContent=`مقاسك المقترح حالياً: ${r.size} (تطابق ${r.conf}%)`;
+  document.getElementById('bannerSub').textContent=`طول ${state.height} سم • وزن ${state.weight} كجم — المقاسات المناسبة مميّزة بعلامة ✓`;
+  if(pop){const b=document.getElementById('calcSize');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+  document.getElementById('silBody').setAttribute('transform',`translate(60,96) scale(${(.72+((state.weight-40)/100)*(state.gender==='women'?.54:.64)).toFixed(2)},${(.8+((state.height-140)/70)*.32).toFixed(2)})`);
+  document.getElementById('recList').innerHTML=PRODUCTS.filter(p=>p.gender===state.gender).slice(0,3).map(p=>`<div class="rec-item"><div class="rec-thumb">${thumbSVG(p.type,p.colors[0].h)}</div><div><strong style="font-size:.84rem;display:block">${p.name}</strong><span style="font-size:.74rem;color:var(--emerald);font-weight:800">مقاس ${r.size} • ${fmt(p.price)}</span></div><button class="add-btn" style="padding:.4rem .7rem;font-size:.72rem" onclick="addCart('${p.id}','${r.size}',0)">+ أضف</button></div>`).join('');
+  document.querySelector('#sizeGuideTable tbody').innerHTML=[['XS','155–165','45–57','84–88','40–42'],['S','162–172','57–67','90–94','42–44'],['M','168–178','67–77','96–100','44–46'],['L','174–185','77–88','102–106','46–48'],['XL','179–192','88–102','108–114','49–51'],['XXL','185–205','102–128','116–124','52–55']].map(row=>`<tr class="${row[0]===state.recSize?'hl':''}"><td>${row[0]} ${row[0]===state.recSize?'✓':''}</td><td>${row[1]}</td><td>${row[2]}</td><td>${row[3]}</td><td>${row[4]}</td></tr>`).join('');
+  save();
+}
+function setGender(g){state.gender=g;document.querySelectorAll('#genderSeg .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.v===g));updateFitUI(true)}
+function setFitPref(f){state.fitPref=f;document.querySelectorAll('#fitSeg .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.v===f));updateFitUI(true)}
+function applyFitToStore(){PRODUCTS.forEach(p=>state.selSz[p.id]=state.recSize);renderProducts();closeAll();toast(`✓ تم تطبيق المقاس (${state.recSize}) على المتجر`,'success')}
+
+let hero3D=null;
+function initHero(){const p=PRODUCTS[0];hero3D=new Garment3D(document.getElementById('hero3DStage'),{type:p.type,color:p.colors[0].h,scale:1.12,layers:14,auto:true});renderHeroSwatches(p);document.getElementById('heroName').textContent=p.name}
+function renderHeroSwatches(p){document.getElementById('heroSwatches').innerHTML=p.colors.map((c,i)=>`<button class="swatch-btn ${i===0?'active':''}" style="background:${c.h}" title="${c.n}" onclick="hero3D.setColor('${c.h}');this.parentElement.querySelectorAll('.swatch-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')"></button>`).join('')}
+function switchHero(i,btn){const p=PRODUCTS[Math.min(i,PRODUCTS.length-1)];hero3D.setModel(p.type,p.colors[0].h);document.getElementById('heroName').textContent=p.name;renderHeroSwatches(p);btn.parentElement.querySelectorAll('.mini-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+
+let card3Ds=[];
+function renderProducts(){
+  card3Ds.forEach(x=>x.inst.destroy());card3Ds=[];
+  document.getElementById('statProductsCount').textContent=`${PRODUCTS.length} قطعة`;
+  let list=[...PRODUCTS];
+  if(state.cat!=='all')list=list.filter(p=>p.cat===state.cat);
+  if(state.search.trim()){const q=state.search.trim().toLowerCase();list=list.filter(p=>p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)||p.cat.includes(q))}
+  if(state.sort==='price-asc')list.sort((a,b)=>a.price-b.price);
+  if(state.sort==='price-desc')list.sort((a,b)=>b.price-a.price);
+  if(state.sort==='rating')list.sort((a,b)=>b.rating-a.rating);
+  const g=document.getElementById('productsGrid');
+  if(!list.length){g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--ink-soft)">🔍 لا توجد منتجات مطابقة.</div>';return}
+  g.innerHTML=list.map(p=>{const ci=state.selCol[p.id]||0,sz=state.selSz[p.id]||state.recSize,w=state.wish.includes(p.id);return`<article class="product-card"><div class="card-visual ${p.dark?'dark-mood':''}"><div class="card-top"><span class="tag ${p.bt}">${p.badge}</span><button class="wish-btn ${w?'active':''}" onclick="toggleWish('${p.id}')">${w?'♥':'♡'}</button></div><div class="card-visual-3d" id="c3d_${p.id}"></div><span class="mini-hint">↔ اسحب للفّ</span><button class="open-3d-btn" onclick="openStudio('${p.id}')">🧭 استوديو 360°</button></div><div class="card-body"><div class="card-meta"><span>${p.cat}</span><span class="card-rating">★ ${p.rating} (${p.rev})</span></div><h3 class="card-title">${p.name}</h3><p class="card-desc">${p.desc}</p><div class="card-swatches">${p.colors.map((c,i)=>`<button class="card-swatch ${i===ci?'active':''}" style="background:${c.h}" title="${c.n}" onclick="setCardCol('${p.id}',${i},this)"></button>`).join('')}</div><div><div class="sizes-label"><span>المقاس:</span><span class="fit-ok">✓ يناسبك: ${state.recSize}</span></div><div class="sizes-row">${ALL_SIZES.map(s=>`<button class="size-chip ${s===state.recSize?'recommended':''} ${s===sz?'selected':''}" onclick="setCardSz('${p.id}','${s}',this)">${s}</button>`).join('')}</div></div><div class="card-footer"><div><span class="price-now">${fmt(p.price)}</span><span class="price-old">${fmt(p.old)}</span></div><button class="add-btn" onclick="addCart('${p.id}','${sz}',${ci})">أضف للسلة +</button></div></div></article>`}).join('');
+  list.forEach((p,idx)=>{const el=document.getElementById(`c3d_${p.id}`);if(el)card3Ds.push({id:p.id,inst:new Garment3D(el,{type:p.type,color:p.colors[state.selCol[p.id]||0].h,scale:.78,layers:9,rx:-6,ry:idx%2?16:-16})})});
+}
+function setCardCol(pid,i,btn){state.selCol[pid]=i;const p=PRODUCTS.find(x=>x.id===pid),f=card3Ds.find(x=>x.id===pid);if(f&&p)f.inst.setColor(p.colors[i].h);btn.parentElement.querySelectorAll('.card-swatch').forEach(b=>b.classList.remove('active'));btn.classList.add('active');btn.closest('.product-card').querySelector('.add-btn').setAttribute('onclick',`addCart('${pid}','${state.selSz[pid]||state.recSize}',${i})`)}
+function setCardSz(pid,s,btn){state.selSz[pid]=s;btn.parentElement.querySelectorAll('.size-chip').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');btn.closest('.product-card').querySelector('.add-btn').setAttribute('onclick',`addCart('${pid}','${s}',${state.selCol[pid]||0})`)}
+
+let st3D=null,stPid=null;
+function openStudio(pid){
+  closeAll();const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;stPid=pid;const ci=state.selCol[pid]||0,sz=state.selSz[pid]||state.recSize;
+  document.getElementById('stCat').textContent=`✦ ${p.cat}`;document.getElementById('stTitle').textContent=p.name;
+  document.getElementById('stPrice').textContent=fmt(p.price);document.getElementById('stOld').textContent=fmt(p.old);
+  document.getElementById('stDesc').textContent=p.desc;document.getElementById('stColName').textContent=p.colors[ci].n;document.getElementById('stFit').textContent=state.recSize;
+  document.getElementById('stSwatches').innerHTML=p.colors.map((c,i)=>`<button class="card-swatch ${i===ci?'active':''}" style="background:${c.h};width:26px;height:26px" onclick="stColor(${i},this)"></button>`).join('');
+  document.getElementById('stSizes').innerHTML=ALL_SIZES.map(s=>`<button class="size-chip ${s===state.recSize?'recommended':''} ${s===sz?'selected':''}" onclick="stSize('${s}',this)">${s}</button>`).join('');
+  document.getElementById('stAddBtn').onclick=()=>{addCart(pid,state.selSz[pid]||state.recSize,state.selCol[pid]||0);closeAll()};
+  if(st3D)st3D.destroy();
+  st3D=new Garment3D(document.getElementById('studioVp'),{type:p.type,color:p.colors[ci].h,scale:parseFloat(document.getElementById('studioZoom').value||1.06),layers:16,auto:true,speed:.5,onAngle:(x,y)=>document.getElementById('angleRead').textContent=`X:${x}° Y:${y}°`});
+  document.getElementById('studioVp').onwheel=e=>{e.preventDefault();const zr=document.getElementById('studioZoom');zr.value=Math.max(.7,Math.min(1.38,parseFloat(zr.value)+(e.deltaY<0?.06:-.06))).toFixed(2);st3D.setScale(parseFloat(zr.value))};
+  document.getElementById('autoRotBtn').textContent='🔄 تلقائي: تشغيل';openModal('studioModal');
+}
+function stColor(i,btn){state.selCol[stPid]=i;const p=PRODUCTS.find(x=>x.id===stPid);st3D.setColor(p.colors[i].h);document.getElementById('stColName').textContent=p.colors[i].n;btn.parentElement.querySelectorAll('.card-swatch').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderProducts()}
+function stSize(s,btn){state.selSz[stPid]=s;btn.parentElement.querySelectorAll('.size-chip').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');renderProducts()}
+function studioView(y,x){if(st3D){st3D.setView(y,x);document.getElementById('autoRotBtn').textContent='🔄 تلقائي: إيقاف'}}
+function toggleStudioRot(){if(st3D){st3D.auto=!st3D.auto;document.getElementById('autoRotBtn').textContent=st3D.auto?'🔄 تلقائي: تشغيل':'🔄 تلقائي: إيقاف'}}
+function setStudioTheme(t){document.getElementById('studioStage').className='studio-stage'+(t==='light'?' theme-light':t==='emerald'?' theme-emerald':'')}
+
+function addCart(pid,size,ci){const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;const key=`${pid}_${size}_${ci}`,ex=state.cart.find(i=>i.key===key);if(ex)ex.qty++;else state.cart.push({key,pid,size,ci,qty:1});save();updateCartUI(true);toast(`🛍️ أُضيف «${p.name}» (${size})`,'success')}
+function chQty(key,d){const it=state.cart.find(i=>i.key===key);if(!it)return;it.qty+=d;if(it.qty<=0)state.cart=state.cart.filter(i=>i.key!==key);save();updateCartUI()}
+function applyPromo(){if(document.getElementById('promoInput').value.trim().toUpperCase()==='NASEEJ15'){state.promo=true;updateCartUI();toast('🎉 تم تطبيق خصم 15%','success')}else toast('⚠️ كود غير صحيح — جرّب NASEEJ15')}
+function getTotals(){const sub=state.cart.reduce((s,i)=>{const p=PRODUCTS.find(x=>x.id===i.pid);return s+(p?p.price*i.qty:0)},0),disc=state.promo?Math.round((sub*.15)/250)*250:0,after=sub-disc,ship=sub===0?0:(after>=FREE_SHIP?0:SHIP_FEE);return{sub,disc,after,ship,total:after+ship}}
+function updateCartUI(bump=false){
+  const b=document.getElementById('cartBadge');b.textContent=state.cart.reduce((s,i)=>s+i.qty,0);if(bump){b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+  document.getElementById('cartList').innerHTML=!state.cart.length?'<div style="text-align:center;padding:2.5rem 1rem;color:var(--ink-soft)">🛍️ سلتك فارغة حالياً</div>':state.cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.pid);if(!p)return'';const col=p.colors[i.ci]||p.colors[0];return`<div class="cart-row"><div class="cart-thumb">${thumbSVG(p.type,col.h)}</div><div><div style="display:flex;justify-content:space-between"><strong style="font-size:.88rem">${p.name}</strong><button onclick="chQty('${i.key}',-999)">×</button></div><div style="font-size:.75rem;color:var(--ink-soft);margin:.2rem 0 .45rem">المقاس: <b>${i.size}</b> • ${col.n}</div><div style="display:flex;justify-content:space-between;align-items:center"><div class="qty-ctrl"><button onclick="chQty('${i.key}',-1)">−</button><b style="font-size:.82rem;min-width:16px;text-align:center">${i.qty}</b><button onclick="chQty('${i.key}',1)">+</button></div><strong>${fmt(p.price*i.qty)}</strong></div></div></div>`}).join('');
+  const t=getTotals();
+  document.getElementById('cSub').textContent=fmt(t.sub);document.getElementById('cDiscRow').style.display=state.promo&&t.disc>0?'flex':'none';
+  document.getElementById('cDisc').textContent=`-${fmt(t.disc)}`;document.getElementById('cShip').textContent=t.ship===0?'مجاني ✓':fmt(t.ship);document.getElementById('cTotal').textContent=fmt(t.total);
+  document.getElementById('shipFill').style.width=`${Math.min(100,(t.after/FREE_SHIP)*100)}%`;
+  document.getElementById('shipText').textContent=t.after>=FREE_SHIP?'🎉 مبروك! توصيل مجاني بالكامل':`أضف بقيمة ${fmt(Math.max(0,FREE_SHIP-t.after))} للتوصيل المجاني`;
+}
+function toggleWish(pid){state.wish=state.wish.includes(pid)?state.wish.filter(x=>x!==pid):[...state.wish,pid];save();updateWishUI();renderProducts();toast(state.wish.includes(pid)?'♥ أضيفت للمفضلة':'تمت الإزالة من المفضلة')}
+function updateWishUI(){document.getElementById('wishBadge').textContent=state.wish.length;const items=PRODUCTS.filter(p=>state.wish.includes(p.id));document.getElementById('wishList').innerHTML=!items.length?'<div style="text-align:center;padding:2.5rem 1rem;color:var(--ink-soft)">♡ لم تُضف أي قطعة للمفضلة بعد.</div>':items.map(p=>`<div class="cart-row"><div class="cart-thumb">${thumbSVG(p.type,p.colors[0].h)}</div><div><strong style="font-size:.9rem">${p.name}</strong><div style="font-size:.8rem;color:var(--accent);font-weight:800;margin:.2rem 0">${fmt(p.price)}</div><div style="display:flex;gap:.4rem"><button class="add-btn" style="padding:.38rem .75rem;font-size:.74rem" onclick="addCart('${p.id}','${state.recSize}',0)">+ للسلة</button><button class="btn btn-outline" style="padding:.35rem .65rem;font-size:.74rem" onclick="toggleWish('${p.id}')">حذف</button></div></div></div>`).join('')}
+
+function openCheckout(){if(!state.cart.length)return toast('أضف قطعة واحدة على الأقل أولاً');closeAll();document.getElementById('checkoutForm').style.display='block';document.getElementById('receiptView').style.display='none';document.getElementById('coTotal').textContent=fmt(getTotals().total);openModal('checkoutModal')}
+function submitOrder(e){e.preventDefault();const name=document.getElementById('coName').value,city=document.getElementById('coCity').value,totalTxt=fmt(getTotals().total),code='NSJ-'+Math.floor(100000+Math.random()*900000);document.getElementById('checkoutForm').style.display='none';document.getElementById('receiptView').style.display='flex';document.getElementById('receiptDetails').textContent=`شكراً لك يا ${name}! المبلغ: ${totalTxt} — التوصيل إلى ${city} (${state.payMethod}) خلال 1–3 أيام.`;document.getElementById('receiptCode').textContent=`رقم الطلب: ${code}`;state.cart=[];state.promo=false;save();updateCartUI();toast('🎉 تم تأكيد طلبك بنجاح!','success')}
+
+function addCustomProduct(e){
+  e.preventDefault();
+  const name=document.getElementById('adName').value.trim(),price=Math.max(1000,Math.round((Number(document.getElementById('adPrice').value)||45000)/250)*250);
+  const np={id:'c_'+Date.now(),name,cat:document.getElementById('adCat').value,type:document.getElementById('adType').value,gender:document.getElementById('adGender').value,price,old:Math.round((price*1.2)/1000)*1000,rating:5,rev:1,badge:'مُضاف حديثاً',bt:'new',dark:false,desc:document.getElementById('adDesc').value.trim(),colors:[{n:'لون أساسي',h:document.getElementById('adColor1').value},{n:'لون بديل',h:document.getElementById('adColor2').value}]};
+  customProds.unshift(np);localStorage.setItem('naseej_iqd_custom',JSON.stringify(customProds));PRODUCTS.unshift(np);
+  state.selCol[np.id]=0;state.selSz[np.id]=state.recSize;renderProducts();updateFitUI();closeAll();e.target.reset();
+  toast(`✨ تمت إضافة «${name}» بسعر ${fmt(price)}`,'success');document.getElementById('collection').scrollIntoView({behavior:'smooth'});
+}
+
+function toggleTheme(){state.darkTheme=!state.darkTheme;document.body.classList.toggle('dark-theme',state.darkTheme);document.getElementById('themeToggleBtn').textContent=state.darkTheme?'☀️':'🌙'}
+function openDrawer(id){closeAll();if(id==='cartPanel')updateCartUI();if(id==='wishPanel')updateWishUI();document.getElementById('overlay').classList.add('open');document.getElementById(id).classList.add('open');document.body.classList.add('no-scroll')}
+function openModal(id){document.getElementById('overlay').classList.add('open');document.getElementById(id).classList.add('open');document.body.classList.add('no-scroll')}
+function closeAll(){document.querySelectorAll('.side-panel,.modal,.overlay').forEach(el=>el.classList.remove('open'));document.body.classList.remove('no-scroll');if(st3D){st3D.destroy();st3D=null}}
+function toast(msg,type=''){const t=document.createElement('div');t.className=`toast ${type}`;t.textContent=msg;document.getElementById('toasts').appendChild(t);setTimeout(()=>{t.classList.add('hide');setTimeout(()=>t.remove(),300)},2800)}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(()=>document.getElementById('preloader').classList.add('hidden'),600);
+  const hR=document.getElementById('hRange'),hN=document.getElementById('hNum'),wR=document.getElementById('wRange'),wN=document.getElementById('wNum');
+  hR.value=hN.value=state.height;wR.value=wN.value=state.weight;
+  document.querySelectorAll('#genderSeg .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.v===state.gender));
+  document.querySelectorAll('#fitSeg .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.v===state.fitPref));
+  const setH=v=>{state.height=Math.max(140,Math.min(210,Number(v)||174));hR.value=hN.value=state.height;updateFitUI(true)};
+  const setW=v=>{state.weight=Math.max(40,Math.min(140,Number(v)||72));wR.value=wN.value=state.weight;updateFitUI(true)};
+  hR.oninput=e=>setH(e.target.value);hN.onchange=e=>setH(e.target.value);
+  wR.oninput=e=>setW(e.target.value);wN.onchange=e=>setW(e.target.value);
+  document.getElementById('studioZoom').oninput=e=>st3D&&st3D.setScale(parseFloat(e.target.value));
+  document.querySelectorAll('#payOpts .pay-opt').forEach(b=>b.onclick=()=>{state.payMethod=b.dataset.p;document.querySelectorAll('#payOpts .pay-opt').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
+  document.querySelectorAll('#filterPills .filter-pill').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filterPills .filter-pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');state.cat=b.dataset.cat;renderProducts()});
+  document.getElementById('searchInput').oninput=e=>{state.search=e.target.value;renderProducts()};
+  document.getElementById('sortSelect').onchange=e=>{state.sort=e.target.value;renderProducts()};
+  window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>24));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+  const obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');obs.unobserve(en.target)}}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  updateFitUI(false);initHero();renderProducts();updateCartUI();updateWishUI();
+});
+</script>
+</body>
+</html>
