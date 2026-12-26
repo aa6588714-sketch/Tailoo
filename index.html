@@ -7,7 +7,7 @@
 <meta name="description" content="Tailoo — Limited run streetwear with 3D chrome clothing rail, real fabric details, smart sizing (XS–XXL) & Iraq delivery in IQD."/>
 <meta name="theme-color" content="#0b0b0c"/>
 <meta property="og:title" content="Tailoo — Limited Run Streetwear"/>
-<meta property="og:description" content="Explore 18 real streetwear drops on an interactive 3D chrome rail. Smart height/weight sizing & Iraq delivery (د.ع)."/>
+<meta property="og:description" content="Explore real streetwear drops on an interactive 3D chrome rail. Smart height/weight sizing & Iraq delivery (د.ع)."/>
 <meta property="og:type" content="website"/>
 <meta property="og:image" content="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_130252_7b1b8485-d5c5-440c-8921-f5ae01054c6a.png&w=2048&q=90"/>
 <meta name="twitter:card" content="summary_large_image"/>
@@ -131,7 +131,6 @@ body.open #info,body.open .arr,body.open #close{opacity:1}
 .fab-btn:hover{background:var(--ink);color:var(--bg);transform:translateY(-2px)}
 .fab-cnt{background:var(--red);color:#fff;border-radius:99px;min-width:19px;height:19px;padding:0 5px;font-size:11px;display:grid;place-items:center}
 
-/* GRID / PORTRAIT MOBILE STOREFRONT */
 #gridOverlay{position:fixed;inset:0;background:var(--bg);font-family:"Cairo","Inter",sans-serif;display:flex;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
 #gridOverlay.show{opacity:1;visibility:visible;pointer-events:auto}
 .mob-bar{display:none;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
@@ -162,10 +161,9 @@ body.portrait-mob .g-close-desk{display:none}
 .g-add{padding:5px 11px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:700}
 .g-add:hover{background:var(--red);color:#fff}
 
-/* DRAWER */
 #drawerMask{position:fixed;inset:0;background:rgba(0,0,0,.58);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 #drawerMask.show{opacity:1;visibility:visible}
-#drawer{position:fixed;top:0;right:0;bottom:0;width:min(450px,100vw);background:var(--panel);border-left:1px solid var(--line);color:var(--ink);font-family:"Cairo","Inter",sans-serif;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .36s cubic-bezier(.2,.8,.2,1);box-shadow:-24px 0 80px rgba(0,0,0,.45)}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--panel);border-left:1px solid var(--line);color:var(--ink);font-family:"Cairo","Inter",sans-serif;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .36s cubic-bezier(.2,.8,.2,1);box-shadow:-24px 0 80px rgba(0,0,0,.45)}
 #drawer.show{transform:translateX(0)}
 .d-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 .d-head h3{font-size:15.5px;font-weight:800}
@@ -174,6 +172,7 @@ body.portrait-mob .g-close-desk{display:none}
 .d-body{flex:1;overflow-y:auto;padding:15px 18px;display:flex;flex-direction:column;gap:11px}
 .d-foot{padding:13px 18px;border-top:1px solid var(--line);background:var(--panel-alt)}
 .d-tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);padding:4px;border-radius:12px;gap:3px;border:1px solid var(--line)}
+.d-tabs.three{grid-template-columns:repeat(3,1fr)}
 .d-tab{padding:7px 2px;border-radius:9px;font-size:11px;font-weight:700;color:var(--mute)}
 .d-tab.active{background:var(--ink);color:var(--bg)}
 .d-box{border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:var(--card)}
@@ -216,8 +215,11 @@ input[type=range].d-range::-webkit-slider-thumb{-webkit-appearance:none;width:17
 .d-row.total{font-size:15px;font-weight:800;color:var(--ink);border-top:1px solid var(--line);padding-top:6px;margin-top:4px}
 .rev-item{border-top:1px solid var(--line);padding-top:7px;margin-top:7px;font-size:11.5px}
 .stars{color:var(--gold);letter-spacing:1px}
-.adm-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:11.5px}
-.adm-row input{width:96px;padding:4px 7px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-align:center;user-select:text;-webkit-user-select:text}
+.adm-row{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line);font-size:11.5px}
+.adm-row input{width:92px;padding:4px 6px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-align:center;user-select:text;-webkit-user-select:text}
+.upload-box{border:1.5px dashed var(--line);border-radius:12px;padding:10px;text-align:center;cursor:pointer;background:var(--panel);font-size:12px}
+.upload-box:hover{border-color:var(--red)}
+.adm-preview{max-height:110px;border-radius:10px;margin:8px auto 0;display:block;object-fit:contain}
 .d-toast{position:fixed;bottom:64px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--red);color:#fff;padding:9px 18px;border-radius:99px;font-family:"Cairo","Inter",sans-serif;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:all .3s}
 .d-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:720px){
@@ -230,6 +232,7 @@ input[type=range].d-range::-webkit-slider-thumb{-webkit-appearance:none;width:17
   .d-toast{bottom:62px}
 }
 </style>
+<script id="tailooSeed">window.__TAILOO_SEED__=null;</script>
 </head>
 <body>
 <div id="art">
@@ -285,13 +288,12 @@ input[type=range].d-range::-webkit-slider-thumb{-webkit-appearance:none;width:17
 </div>
 
 <div id="gridOverlay">
-  <!-- NATIVE PORTRAIT MOBILE HEADER -->
   <div class="mob-bar">
     <span class="mob-logo">Tailoo</span>
     <div class="mob-actions">
       <button class="mob-ico" onclick="toggleTheme()" id="mobThemeIco">☀️</button>
       <button class="mob-ico" onclick="toggleLang()" id="mobLangBtn">EN</button>
-      <button class="mob-ico" onclick="exitMobileToRail()" id="mobRailBtn">3D Rail</button>
+      <button class="mob-ico" onclick="exitMobileToRail()">3D Rail</button>
       <button class="mob-ico" onclick="openDrawer('about')">☰</button>
     </div>
   </div>
@@ -345,7 +347,6 @@ const GOVS=[
   ["الأنبار",5000],["صلاح الدين",5000],["كركوك",5000],["البصرة",6000],["نينوى",6000],
   ["أربيل",6000],["السليمانية",6000],["دهوك",6000],["ذي قار",6000],["ميسان",6000],["المثنى",6000],["القادسية",6000]
 ];
-
 const SIZE_CHARTS={
   tee:{ar:"تيشيرت (Tee)",en:"Tee",rows:[["XS",52,67,48],["S",55,70,51],["M",58,73,54],["L",61,76,57],["XL",64,79,60],["XXL",67,82,63]]},
   ls:{ar:"كم طويل (Longsleeve)",en:"Longsleeve",rows:[["XS",53,68,49],["S",56,71,52],["M",59,74,55],["L",62,77,58],["XL",65,80,61],["XXL",68,83,64]]},
@@ -353,13 +354,7 @@ const SIZE_CHARTS={
   jacket:{ar:"جاكيت (Jacket)",en:"Jacket",rows:[["XS",56,64,48],["S",59,66,50],["M",62,69,53],["L",65,71,55],["XL",68,74,58],["XXL",71,76,60]]}
 };
 const detectType=name=>{const n=name.toLowerCase();if(n.includes("jacket"))return"jacket";if(n.includes("hoodie"))return"hoodie";if(n.includes("longsleeve")||n.endsWith(" ls"))return"ls";return"tee"};
-
-const GAS_SNIPPET=`function doPost(e){
-  var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var d=JSON.parse(e.postData.contents);
-  s.appendRow([new Date(),d.code,d.name,d.phone,d.gov,d.addr,d.pay,d.items,d.total]);
-  return ContentService.createTextOutput("OK");
-}`;
+const GAS_SNIPPET=`function doPost(e){\n  var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();\n  var d=JSON.parse(e.postData.contents);\n  s.appendRow([new Date(),d.code,d.name,d.phone,d.gov,d.addr,d.pay,d.items,d.total]);\n  return ContentService.createTextOutput("OK");\n}`;
 
 const CLIPS=[
   "polygon(52.98% 2.08%,51.41% 3.96%,51.81% 3.96%,52.98% 2.45%,55.34% 2.45%,56.12% 3.21%,56.12% 5.47%,54.55% 7.17%,54.36% 9.25%,51.61% 10.38%,47.88% 15.09%,45.92% 16.60%,44.74% 16.60%,31.20% 23.40%,29.24% 25.28%,25.51% 30.94%,14.13% 53.58%,25.51% 60.19%,28.85% 61.70%,28.26% 82.45%,28.65% 96.79%,45.33% 96.79%,49.25% 96.42%,52.00% 95.66%,56.51% 95.66%,62.60% 96.79%,79.47% 96.79%,80.06% 90.38%,79.87% 61.89%,94.39% 53.77%,83.99% 32.08%,79.47% 24.72%,75.94% 22.26%,64.76% 16.79%,63.58% 16.79%,60.24% 13.96%,59.26% 12.08%,57.50% 10.19%,54.95% 9.25%,54.95% 7.17%,56.71% 5.09%,56.71% 3.58%,55.14% 1.89%)",
@@ -374,8 +369,16 @@ const CLIPS=[
   "polygon(45.25% 1.51%,43.29% 3.21%,43.49% 3.58%,45.25% 1.89%,47.02% 1.89%,48.19% 3.02%,48.19% 4.91%,46.43% 6.79%,46.43% 9.06%,43.29% 10.38%,34.46% 11.13%,29.75% 12.26%,28.57% 13.77%,28.18% 15.85%,25.63% 20.94%,25.63% 22.26%,20.13% 25.85%,16.60% 32.64%,13.27% 43.40%,10.32% 55.47%,7.18% 73.77%,6.59% 79.81%,6.59% 87.36%,7.18% 91.13%,8.56% 92.64%,8.36% 97.55%,8.75% 98.11%,16.60% 98.87%,17.97% 93.40%,19.15% 92.45%,19.94% 90.75%,21.70% 90.94%,22.88% 96.98%,23.47% 97.36%,35.44% 96.23%,45.45% 96.42%,46.04% 98.11%,46.62% 97.92%,46.62% 96.60%,47.41% 96.23%,56.44% 96.23%,69.00% 97.36%,69.58% 96.60%,70.57% 91.13%,72.33% 90.94%,73.31% 92.83%,74.29% 93.58%,75.86% 99.06%,83.32% 98.30%,83.71% 97.92%,83.71% 92.83%,84.89% 91.51%,85.48% 88.87%,85.68% 81.13%,85.09% 72.83%,82.34% 55.66%,79.20% 42.45%,76.06% 32.26%,72.72% 25.85%,67.43% 22.26%,67.43% 20.94%,66.05% 18.87%,64.29% 13.02%,61.73% 11.70%,56.83% 10.94%,50.35% 10.57%,48.98% 9.62%,47.02% 9.25%,46.82% 6.98%,48.59% 5.09%,48.78% 3.21%,47.21% 1.51%)"
 ];
 
-const DEFAULT_CFG={whatsapp:"9647700000000",promoCode:"TAILOO10",promoPct:10,sheetUrl:""};
-let cfg=Object.assign({},DEFAULT_CFG,JSON.parse(localStorage.getItem("tailoo_cfg")||"{}"));
+const SEED=window.__TAILOO_SEED__||null;
+const DEFAULT_CFG={
+  whatsapp:"9647700000000",promoCode:"TAILOO10",promoPct:10,sheetUrl:"",
+  location:"العراق — بغداد (توصيل لكل المحافظات)",locationEn:"Baghdad, Iraq (All 18 governorates)",
+  contactEmail:"hello@tailoo.shop",hours:"10:00 ص – 11:00 م",instagram:"@tailoo.shop",
+  aboutText:"قطع ستريت وير حقيقية بخامات فاخرة من تركيا وإيطاليا والبرتغال واليابان. جميع الأسعار بالدينار العراقي (د.ع) مع خصم باقة القطعتين 10,000 د.ع وتوصيل لجميع محافظات العراق.",
+  aboutTextEn:"Authentic streetwear drops crafted in Turkey, Italy, Portugal & Japan. Priced in IQD with bundle discounts & delivery across all 18 Iraqi governorates.",
+  adminEmail:"admin@tailoo.shop",adminPass:"tailoo2025"
+};
+let cfg=Object.assign({},DEFAULT_CFG,(SEED&&SEED.cfg)||{},JSON.parse(localStorage.getItem("tailoo_cfg")||"{}"));
 
 const DEFAULT_DROPS=[
   {slot:108,items:[
@@ -401,34 +404,46 @@ const DEFAULT_DROPS=[
     {name:"Crimson Restock LS",price:82000,sp:6,tint:"sepia(.4) hue-rotate(-45deg) saturate(1.65) brightness(.94)",fabric:"قطن ثقيل 300 GSM",fabricEn:"300 GSM Heavy Cotton",origin:"البرتغال — بورتو",originEn:"Porto, Portugal",fit:"Oversized LS",care:"30°C inside-out"}
   ]}
 ];
-const savedPrices=JSON.parse(localStorage.getItem("tailoo_prices")||"{}");
+const savedPrices=Object.assign({},(SEED&&SEED.prices)||{},JSON.parse(localStorage.getItem("tailoo_prices")||"{}"));
+let customItems=(JSON.parse(localStorage.getItem("tailoo_custom_items")||"null")||(SEED&&SEED.custom)||[]);
 const DROPS=DEFAULT_DROPS.map((dr,d)=>({slot:dr.slot,items:dr.items.map((it,k)=>({...it,price:savedPrices[`${d}_${k}`]||it.price}))}));
+function mergeCustomItems(){
+  DROPS[0].items=DROPS[0].items.filter(x=>!x.isCustom);
+  DROPS[1].items=DROPS[1].items.filter(x=>!x.isCustom);
+  customItems.forEach(c=>{const d=c.drop===1?1:0;DROPS[d].items.push({...c,isCustom:true})});
+  DROPS[0].slot=Math.max(82,Math.min(108,Math.round(1080/Math.max(1,DROPS[0].items.length))));
+  DROPS[1].slot=Math.max(82,Math.min(122,Math.round(980/Math.max(1,DROPS[1].items.length))));
+}
+mergeCustomItems();
 
 let lang=localStorage.getItem("tailoo_lang")||"ar";
+const totalCount=()=>DROPS[0].items.length+DROPS[1].items.length;
 const T={
-  ar:{grid:"⊞ كل القطع (18)",bag:"🛍️ السلة",ord:"🧾 طلباتي",gridBtn:"⊞ الشبكة",d0:"Drop 01 — الأساسية (10)",d1:"Drop 02 — جديدة (8)",all:"الكل",search:"ابحث عن قطعة...",light:"ساطع",dark:"داكن",fabric:"القماش",origin:"المنشأ",fit:"القَصّة",care:"العناية",left:"تبقّت",pcs:"قطع من مقاس",best:"★ الأكثر مبيعاً",tabDet:"التفاصيل",tabWish:"المفضلة",tabBag:"السلة",tabOrd:"طلباتي",addBag:"إضافة للسلة",sizeCalc:"حاسبة المقاس الذكي",rec:"مقاسك",height:"الطول",weight:"الوزن",chooseSz:"اختر المقاس (XS–XXL)",chartTitle:"جدول القياسات بالسنتيمتر",szCol:"المقاس",chestCol:"الصدر",lenCol:"الطول",shCol:"الكتف",look:"أكمل الإطلالة",revs:"تقييمات الزبائن",revName:"اسمك / مدينتك",revTxt:"رأيك بالخامة والمقاس...",sendRev:"نشر التقييم",freeShipOk:"🎉 مبروك! حصلت على توصيل مجاني",freeShipAdd:"للتوصيل المجاني أضف",bundleOk:"🎁 خصم الباقة (قطعتين+) مفعّل!",bundleAdd:"🎁 أضف قطعة أخرى لخصم فوري 10,000 د.ع",emptyBag:"السلة فارغة حالياً",emptyWish:"لا توجد قطع في المفضلة بعد",emptyOrd:"لا توجد طلبات سابقة بعد",sub:"المجموع الفرعي",disc:"الخصم",bundle:"خصم الباقة",ship:"التوصيل",free:"مجاني ✓",total:"الإجمالي",waSend:"📱 تأكيد وإرسال عبر واتساب",reorder:"إعادة الطلب",namePh:"الاسم الكامل",phonePh:"رقم الهاتف (07XXXXXXXXX)",addrPh:"المنطقة / أقرب نقطة دالة",apply:"تطبيق",browse:"تصفح القطع",promoPh:"كود الخصم",delInfo:"معلومات التوصيل",allIraq:"كل العراق",close:"Close",contact:"Contact",share:"مشاركة رابط القطعة"},
-  en:{grid:"⊞ All Pieces (18)",bag:"🛍️ Bag",ord:"🧾 Orders",gridBtn:"⊞ Grid",d0:"Drop 01 — Core (10)",d1:"Drop 02 — Editions (8)",all:"All",search:"Search pieces...",light:"Light",dark:"Dark",fabric:"Fabric",origin:"Origin",fit:"Fit",care:"Care",left:"Only",pcs:"left in",best:"★ BEST SELLER",tabDet:"Details",tabWish:"Saved",tabBag:"Bag",tabOrd:"Orders",addBag:"Add to Bag",sizeCalc:"Smart Size Finder",rec:"Your Size",height:"Height",weight:"Weight",chooseSz:"Select Size (XS–XXL)",chartTitle:"Size Chart (cm)",szCol:"Size",chestCol:"Chest",lenCol:"Length",shCol:"Shoulder",look:"Complete the Look",revs:"Customer Reviews",revName:"Your name / city",revTxt:"Thoughts on fit & fabric...",sendRev:"Post Review",freeShipOk:"🎉 Free Iraq delivery unlocked!",freeShipAdd:"Away from free delivery:",bundleOk:"🎁 Bundle discount applied!",bundleAdd:"🎁 Add 1 more item for 10,000 IQD off",emptyBag:"Your bag is empty",emptyWish:"No saved items yet",emptyOrd:"No previous orders yet",sub:"Subtotal",disc:"Promo",bundle:"Bundle Off",ship:"Shipping",free:"Free ✓",total:"Total",waSend:"📱 Order via WhatsApp",reorder:"Reorder",namePh:"Full name",phonePh:"Phone (07XXXXXXXXX)",addrPh:"District / Landmark",apply:"Apply",browse:"Browse All",promoPh:"Promo code",delInfo:"Delivery Details",allIraq:"All Iraq",close:"Close",contact:"Contact",share:"Share item link"}
+  ar:{bag:"🛍️ السلة",ord:"🧾 طلباتي",gridBtn:"⊞ الشبكة",all:"الكل",search:"ابحث عن قطعة...",light:"ساطع",dark:"داكن",fabric:"القماش",origin:"المنشأ",fit:"القَصّة",care:"العناية",left:"تبقّت",pcs:"قطع من مقاس",best:"★ الأكثر مبيعاً",tabDet:"التفاصيل",tabWish:"المفضلة",tabBag:"السلة",tabOrd:"طلباتي",addBag:"إضافة للسلة",sizeCalc:"حاسبة المقاس الذكي",rec:"مقاسك",height:"الطول",weight:"الوزن",chooseSz:"اختر المقاس (XS–XXL)",chartTitle:"جدول القياسات بالسنتيمتر",szCol:"المقاس",chestCol:"الصدر",lenCol:"الطول",shCol:"الكتف",look:"أكمل الإطلالة",revs:"تقييمات الزبائن",revName:"اسمك / مدينتك",revTxt:"رأيك بالخامة والمقاس...",sendRev:"نشر التقييم",freeShipOk:"🎉 مبروك! حصلت على توصيل مجاني",freeShipAdd:"للتوصيل المجاني أضف",bundleOk:"🎁 خصم الباقة (قطعتين+) مفعّل!",bundleAdd:"🎁 أضف قطعة أخرى لخصم فوري 10,000 د.ع",emptyBag:"السلة فارغة حالياً",emptyWish:"لا توجد قطع في المفضلة بعد",emptyOrd:"لا توجد طلبات سابقة بعد",sub:"المجموع الفرعي",disc:"الخصم",bundle:"خصم الباقة",ship:"التوصيل",free:"مجاني ✓",total:"الإجمالي",waSend:"📱 تأكيد وإرسال عبر واتساب",reorder:"إعادة الطلب",namePh:"الاسم الكامل",phonePh:"رقم الهاتف (07XXXXXXXXX)",addrPh:"المنطقة / أقرب نقطة دالة",apply:"تطبيق",browse:"تصفح القطع",promoPh:"كود الخصم",delInfo:"معلومات التوصيل",allIraq:"كل العراق",close:"Close",contact:"Contact",share:"مشاركة رابط القطعة"},
+  en:{bag:"🛍️ Bag",ord:"🧾 Orders",gridBtn:"⊞ Grid",all:"All",search:"Search pieces...",light:"Light",dark:"Dark",fabric:"Fabric",origin:"Origin",fit:"Fit",care:"Care",left:"Only",pcs:"left in",best:"★ BEST SELLER",tabDet:"Details",tabWish:"Saved",tabBag:"Bag",tabOrd:"Orders",addBag:"Add to Bag",sizeCalc:"Smart Size Finder",rec:"Your Size",height:"Height",weight:"Weight",chooseSz:"Select Size (XS–XXL)",chartTitle:"Size Chart (cm)",szCol:"Size",chestCol:"Chest",lenCol:"Length",shCol:"Shoulder",look:"Complete the Look",revs:"Customer Reviews",revName:"Your name / city",revTxt:"Thoughts on fit & fabric...",sendRev:"Post Review",freeShipOk:"🎉 Free Iraq delivery unlocked!",freeShipAdd:"Away from free delivery:",bundleOk:"🎁 Bundle discount applied!",bundleAdd:"🎁 Add 1 more item for 10,000 IQD off",emptyBag:"Your bag is empty",emptyWish:"No saved items yet",emptyOrd:"No previous orders yet",sub:"Subtotal",disc:"Promo",bundle:"Bundle Off",ship:"Shipping",free:"Free ✓",total:"Total",waSend:"📱 Order via WhatsApp",reorder:"Reorder",namePh:"Full name",phonePh:"Phone (07XXXXXXXXX)",addrPh:"District / Landmark",apply:"Apply",browse:"Browse All",promoPh:"Promo code",delInfo:"Delivery Details",allIraq:"All Iraq",close:"Close",contact:"Contact",share:"Share item link"}
 };
 const tr=k=>T[lang][k]||k;
 const fmt=n=>`${Math.round(n).toLocaleString("en-US")} ${lang==="ar"?"د.ع":"IQD"}`;
-const fabTxt=it=>lang==="ar"?it.fabric:it.fabricEn;
-const orgTxt=it=>lang==="ar"?it.origin:it.originEn;
+const fabTxt=it=>lang==="ar"?it.fabric:(it.fabricEn||it.fabric);
+const orgTxt=it=>lang==="ar"?it.origin:(it.originEn||it.origin);
 
 let soundOn=false,actx=null;
 function playTick(freq=520,dur=.045){if(!soundOn)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.setValueAtTime(freq,actx.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.45,actx.currentTime+dur);g.gain.setValueAtTime(.035,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+dur);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+dur)}catch(_){}}
-function toggleSound(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"🔊":"🔇";if(soundOn)playTick(680,.07);toast(soundOn?(lang==="ar"?"🔊 تم تشغيل المؤثرات":"🔊 Sound on"):(lang==="ar"?"🔇 تم كتم الصوت":"🔇 Muted"))}
+function toggleSound(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"🔊":"🔇";if(soundOn)playTick(680,.07)}
 
 const stockLeft=(d,k,sz)=>1+((d*7+k*3+SIZES.indexOf(sz)*5)%5);
 let activeDrop=0,ITEMS=DROPS[0].items,N=ITEMS.length,SLOT=DROPS[0].slot;
-let G=[],hov=-1,open=-1,userH=174,userW=72,selSize="M",drawerMode="avail",gridFilter="all";
+let G=[],hov=-1,open=-1,userH=174,userW=72,selSize="M",drawerMode="avail",adminTab="add",gridFilter="all";
 let selGov="بغداد",payMethod="الدفع عند الاستلام",promoOn=false,lastOrder=null,zoomOn=true,mobForcedRail=false;
+let adminAuth=sessionStorage.getItem("tailoo_adm_ok")==="1";
+let pendingUploadImg="";
+
 let cart=JSON.parse(localStorage.getItem("tailoo_v4_cart")||"[]");
 let wish=JSON.parse(localStorage.getItem("tailoo_v4_wish")||"[]");
 let orders=JSON.parse(localStorage.getItem("tailoo_orders")||"[]");
 let reviews=JSON.parse(localStorage.getItem("tailoo_reviews")||"null")||{
-  "0_0":[{n:"حسين — بغداد",r:5,t:"خامة ممتازة جداً وثقيلة، الطباعة نظيفة ما تتغير بالغسيل."},{n:"سارة — أربيل",r:5,t:"مقاس M طلع مضبوط تماماً نفس حاسبة الطول والوزن!"}],
-  "0_5":[{n:"علي — البصرة",r:5,t:"جاكيت فخم لأبعد حد وقماش الصوف يستاهل كل دينار."}],
-  "0_7":[{n:"نور — النجف",r:5,t:"دافي ومريح جداً والقَصّة الأوفرسايز مرتبة."}]
+  "0_0":[{n:"حسين — بغداد",r:5,t:"خامة ممتازة جداً وثقيلة، الطباعة نظيفة."},{n:"سارة — أربيل",r:5,t:"مقاس M مضبوط نفس حاسبة الطول والوزن!"}],
+  "0_5":[{n:"علي — البصرة",r:5,t:"جاكيت فخم وقماش الصوف يستاهل كل دينار."}]
 };
 const saveAll=()=>{localStorage.setItem("tailoo_v4_cart",JSON.stringify(cart));localStorage.setItem("tailoo_v4_wish",JSON.stringify(wish));localStorage.setItem("tailoo_orders",JSON.stringify(orders));localStorage.setItem("tailoo_reviews",JSON.stringify(reviews))};
 
@@ -443,69 +458,71 @@ document.getElementById("track").innerHTML=marq;
 function isPortraitMobile(){return innerWidth<=720&&innerHeight>innerWidth}
 function fit(){
   const k=Math.min(innerWidth/1500,innerHeight/1000);
-  art.style.transform=`scale(${k})`;
-  art.style.left=(innerWidth-1500*k)/2+"px";
-  art.style.top=(innerHeight-1000*k)/2+"px";
-  const pm=isPortraitMobile();
-  document.body.classList.toggle("portrait-mob",pm);
-  if(pm&&!mobForcedRail){
-    document.getElementById("gridOverlay").classList.add("show");
-    document.getElementById("fabGridBtn").style.display="none";
-    renderGrid();
-  }else{
-    document.getElementById("fabGridBtn").style.display="flex";
-  }
+  art.style.transform=`scale(${k})`;art.style.left=(innerWidth-1500*k)/2+"px";art.style.top=(innerHeight-1000*k)/2+"px";
+  const pm=isPortraitMobile();document.body.classList.toggle("portrait-mob",pm);
+  if(pm&&!mobForcedRail){document.getElementById("gridOverlay").classList.add("show");document.getElementById("fabGridBtn").style.display="none";renderGrid()}
+  else document.getElementById("fabGridBtn").style.display="flex";
 }
 function exitMobileToRail(){mobForcedRail=true;document.getElementById("gridOverlay").classList.remove("show");document.getElementById("fabGridBtn").style.display="flex"}
 addEventListener("resize",fit);
 
+/* PAINT supports BOTH original sprite sheet garments AND custom uploaded/URL photos */
 function paint(el,item,wO,hO){
+  if(item.customImg){
+    el.style.backgroundImage=`url("${item.customImg}")`;
+    el.style.backgroundSize="contain";
+    el.style.backgroundPosition="center center";
+    el.style.clipPath="none";
+    el.style.setProperty("--tint","contrast(1)");
+    return;
+  }
   const k=item.sp,ew=wO||el.offsetWidth,eh=hO||el.offsetHeight,col=k%5,row=Math.floor(k/5),bx=col*CW-PAD,by=ROWY[row],sx=ew/BW,sy=eh/CH;
   el.style.backgroundImage=`url("${SHEET}")`;el.style.backgroundSize=`${SW*sx}px ${SH*sy}px`;el.style.backgroundPosition=`${-bx*sx}px ${-by*sy}px`;
   el.style.clipPath=CLIPS[k];el.style.setProperty("--tint",item.tint||"contrast(1)");
 }
 
-/* DIRECT ITEM LINK (#item=d_k) + SHARE */
-function updateItemHash(d,k){
-  try{history.replaceState(null,"",k<0?location.pathname+location.search:`#item=${d}_${k}`)}catch(_){}
-}
+function updateItemHash(d,k){try{history.replaceState(null,"",k<0?location.pathname+location.search:`#item=${d}_${k}`)}catch(_){}}
 async function shareItem(d,k){
-  if(k<0)return;
-  const it=DROPS[d].items[k];
-  const url=`${location.origin}${location.pathname}#item=${d}_${k}`;
-  const text=`${it.name} — ${fmt(it.price)} | Tailoo`;
-  if(navigator.share){
-    try{await navigator.share({title:"Tailoo",text,url});return}catch(_){}
-  }
-  try{await navigator.clipboard.writeText(url);toast(lang==="ar"?"🔗 تم نسخ رابط القطعة!":"🔗 Item link copied!")}
-  catch(_){prompt(lang==="ar"?"انسخ رابط القطعة:":"Copy link:",url)}
+  if(k<0)return;const it=DROPS[d].items[k],url=`${location.origin}${location.pathname}#item=${d}_${k}`;
+  if(navigator.share){try{await navigator.share({title:"Tailoo",text:`${it.name} — ${fmt(it.price)}`,url});return}catch(_){}}
+  try{await navigator.clipboard.writeText(url);toast(lang==="ar"?"🔗 تم نسخ رابط القطعة!":"🔗 Link copied!")}catch(_){prompt("Copy link:",url)}
 }
 function openFromHash(){
-  const m=/^#item=(\d+)_(\d+)$/.exec(location.hash);
   if(location.hash==="#admin"){openDrawer("admin");return}
-  if(!m)return;
-  const d=+m[1],k=+m[2];
-  if(!DROPS[d]||!DROPS[d].items[k])return;
+  const m=/^#item=(\d+)_(\d+)$/.exec(location.hash);if(!m)return;
+  const d=+m[1],k=+m[2];if(!DROPS[d]||!DROPS[d].items[k])return;
   if(isPortraitMobile()){activeDrop=d;ITEMS=DROPS[d].items;N=ITEMS.length;hov=k;openDrawer("avail");return}
   if(activeDrop!==d){activeDrop=d;document.querySelectorAll(".drop-btn").forEach((b,i)=>b.classList.toggle("active",i===d));buildRack()}
-  if(open>=0)closeG();
-  setTimeout(()=>openG(k),open>=0?680:30);
+  if(open>=0)closeG();setTimeout(()=>openG(k),open>=0?680:30);
 }
 addEventListener("hashchange",openFromHash);
 
-function toggleZoom(){zoomOn=!zoomOn;document.getElementById("detZoomBtn").classList.toggle("active",zoomOn);if(!zoomOn)loupe.classList.remove("show");toast(zoomOn?(lang==="ar"?"🔍 عدسة القماش مفعّلة":"🔍 Fabric loupe on"):(lang==="ar"?"تم إيقاف العدسة":"Loupe off"))}
+function toggleZoom(){zoomOn=!zoomOn;document.getElementById("detZoomBtn").classList.toggle("active",zoomOn);if(!zoomOn)loupe.classList.remove("show")}
 document.getElementById("detZoomBtn").classList.add("active");
 big.addEventListener("pointermove",e=>{
-  if(open<0||!zoomOn)return;
-  const r=big.getBoundingClientRect(),it=ITEMS[open],Z=2.25;
-  const nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
-  const ew=473,eh=492,col=it.sp%5,row=Math.floor(it.sp/5),bx=col*CW-PAD,by=ROWY[row],sx=ew/BW,sy=eh/CH;
+  if(open<0||!zoomOn)return;const it=ITEMS[open],r=big.getBoundingClientRect(),Z=2.25;
+  const nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height,ew=473,eh=492;
   loupe.style.left=(513.5+nx*ew)+"px";loupe.style.top=(224+ny*eh)+"px";
-  loupe.style.backgroundImage=`url("${SHEET}")`;loupe.style.backgroundSize=`${SW*sx*Z}px ${SH*sy*Z}px`;
-  loupe.style.backgroundPosition=`${(-bx*sx-nx*ew)*Z+85}px ${(-by*sy-ny*eh)*Z+85}px`;
-  loupe.style.setProperty("--tint",it.tint||"contrast(1)");loupe.classList.add("show");
+  if(it.customImg){
+    loupe.style.backgroundImage=`url("${it.customImg}")`;
+    loupe.style.backgroundSize=`${ew*Z}px ${eh*Z}px`;
+    loupe.style.backgroundPosition=`${-nx*ew*Z+85}px ${-ny*eh*Z+85}px`;
+    loupe.style.setProperty("--tint","contrast(1)");
+  }else{
+    const col=it.sp%5,row=Math.floor(it.sp/5),bx=col*CW-PAD,by=ROWY[row],sx=ew/BW,sy=eh/CH;
+    loupe.style.backgroundImage=`url("${SHEET}")`;loupe.style.backgroundSize=`${SW*sx*Z}px ${SH*sy*Z}px`;
+    loupe.style.backgroundPosition=`${(-bx*sx-nx*ew)*Z+85}px ${(-by*sy-ny*eh)*Z+85}px`;
+    loupe.style.setProperty("--tint",it.tint||"contrast(1)");
+  }
+  loupe.classList.add("show");
 });
 big.addEventListener("pointerleave",()=>loupe.classList.remove("show"));
+
+function refreshDropLabels(){
+  document.getElementById("dBtn0").textContent=lang==="ar"?`Drop 01 — الأساسية (${DROPS[0].items.length})`:`Drop 01 — Core (${DROPS[0].items.length})`;
+  document.getElementById("dBtn1").textContent=lang==="ar"?`Drop 02 — جديدة (${DROPS[1].items.length})`:`Drop 02 — Editions (${DROPS[1].items.length})`;
+  document.getElementById("gridToggleTop").textContent=lang==="ar"?`⊞ كل القطع (${totalCount()})`:`⊞ All (${totalCount()})`;
+}
 
 function buildRack(){
   rack.innerHTML="";G=[];hov=-1;open=-1;ITEMS=DROPS[activeDrop].items;N=ITEMS.length;SLOT=DROPS[activeDrop].slot;
@@ -514,7 +531,7 @@ function buildRack(){
     el.addEventListener("pointerenter",()=>{if(open<0){if(hov!==k)playTick(440+k*22,.035);hov=k;layout()}});
     el.addEventListener("click",()=>openG(k));G.push(el);
   }
-  layout();
+  refreshDropLabels();layout();
 }
 rack.addEventListener("pointerleave",()=>{if(open<0){hov=-1;layout()}});
 function switchDrop(i,btn){if(open>=0)closeG();activeDrop=i;document.querySelectorAll(".drop-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");playTick(380,.06);buildRack()}
@@ -542,9 +559,8 @@ function fill(k){
 }
 
 function openG(k){
-  if(open>=0)return;playTick(620,.08);open=k;hov=k;layout();const gx=parseFloat(G[k].style.left);
-  big.getAnimations().forEach(a=>a.cancel());paint(big,ITEMS[k]);fill(k);document.body.classList.add("open");
-  updateItemHash(activeDrop,k);
+  if(open>=0||!ITEMS[k])return;playTick(620,.08);open=k;hov=k;layout();const gx=parseFloat(G[k].style.left);
+  big.getAnimations().forEach(a=>a.cancel());paint(big,ITEMS[k]);fill(k);document.body.classList.add("open");updateItemHash(activeDrop,k);
   big.animate([{transform:`translate(${gx-750}px,-8px) scale(.61)`,opacity:1},{transform:"none",opacity:1}],{duration:750,easing:EASE,fill:"forwards"});
   G[k].style.visibility="hidden";
 }
@@ -562,7 +578,7 @@ function closeG(){
   updateItemHash(activeDrop,-1);
   big.animate([{transform:"none",opacity:1},{transform:`translate(${gx-750}px,-8px) scale(.61)`,opacity:1}],{duration:650,easing:EASE,fill:"forwards"});
   document.body.classList.remove("open");
-  setTimeout(()=>{G[k].style.visibility="";big.getAnimations().forEach(a=>a.cancel());big.style.opacity="0";open=-1;hov=-1;layout()},650);
+  setTimeout(()=>{if(G[k])G[k].style.visibility="";big.getAnimations().forEach(a=>a.cancel());big.style.opacity="0";open=-1;hov=-1;layout()},650);
 }
 
 let swX=null;
@@ -571,21 +587,12 @@ bindSwipe(document.getElementById("det"),()=>open>=0&&step(1),()=>open>=0&&step(
 bindSwipe(rack,()=>{if(open<0){hov=Math.min(N-1,hov+1);layout()}},()=>{if(open<0){hov=hov<0?N-1:Math.max(0,hov-1);layout()}});
 
 function applyLang(){
-  const nextL=lang==="ar"?"EN":"AR";
-  document.getElementById("langBtn").textContent=nextL;
-  document.getElementById("mobLangBtn").textContent=nextL;
-  document.getElementById("gridToggleTop").textContent=tr("grid");
-  document.getElementById("fabBagLbl").textContent=tr("bag");
-  document.getElementById("fabOrdLbl").textContent=tr("ord");
-  document.getElementById("fabGridLbl").textContent=tr("gridBtn");
-  document.getElementById("dBtn0").textContent=tr("d0");
-  document.getElementById("dBtn1").textContent=tr("d1");
-  document.getElementById("gfAll").textContent=tr("all");
-  document.getElementById("gSearch").placeholder=tr("search");
+  const nx=lang==="ar"?"EN":"AR";document.getElementById("langBtn").textContent=nx;document.getElementById("mobLangBtn").textContent=nx;
+  document.getElementById("fabBagLbl").textContent=tr("bag");document.getElementById("fabOrdLbl").textContent=tr("ord");document.getElementById("fabGridLbl").textContent=tr("gridBtn");
+  document.getElementById("gfAll").textContent=tr("all");document.getElementById("gSearch").placeholder=tr("search");
   document.getElementById("themeTxt").textContent=document.body.classList.contains("light")?tr("dark"):tr("light");
-  document.getElementById("drawer").style.direction=lang==="ar"?"rtl":"ltr";
-  document.getElementById("gridOverlay").style.direction=lang==="ar"?"rtl":"ltr";
-  if(hov>=0)layout();if(open>=0)fill(open);
+  document.getElementById("drawer").style.direction=lang==="ar"?"rtl":"ltr";document.getElementById("gridOverlay").style.direction=lang==="ar"?"rtl":"ltr";
+  refreshDropLabels();if(hov>=0)layout();if(open>=0)fill(open);
   if(document.getElementById("gridOverlay").classList.contains("show"))renderGrid();
   if(document.getElementById("drawer").classList.contains("show"))renderDrawer();
 }
@@ -605,64 +612,207 @@ function renderGrid(){
   box.querySelectorAll(".g-pic").forEach(el=>paint(el,DROPS[+el.dataset.d].items[+el.dataset.k],el.offsetWidth||160,el.offsetHeight||166));
 }
 function previewFromGrid(d,k){
-  if(isPortraitMobile()){
-    activeDrop=d;ITEMS=DROPS[d].items;N=ITEMS.length;hov=k;updateItemHash(d,k);openDrawer("avail");return;
-  }
-  closeGrid();
-  if(activeDrop!==d){activeDrop=d;document.querySelectorAll(".drop-btn").forEach((b,i)=>b.classList.toggle("active",i===d));buildRack()}
+  if(isPortraitMobile()){activeDrop=d;ITEMS=DROPS[d].items;N=ITEMS.length;hov=k;updateItemHash(d,k);openDrawer("avail");return}
+  closeGrid();if(activeDrop!==d){activeDrop=d;document.querySelectorAll(".drop-btn").forEach((b,i)=>b.classList.toggle("active",i===d));buildRack()}
   setTimeout(()=>{if(open>=0)closeG();setTimeout(()=>openG(k),open>=0?700:40)},20);
 }
 
 function updateBadges(){document.getElementById("bagCount").textContent=cart.reduce((s,i)=>s+i.qty,0);document.getElementById("wishCount").textContent=wish.length}
-function toggleWish(d,k){const i=wish.findIndex(w=>w.d===d&&w.k===k);if(i>=0){wish.splice(i,1);toast(lang==="ar"?"تمت الإزالة من المفضلة":"Removed")}else{wish.push({d,k});toast(lang==="ar"?"♥ أُضيفت للمفضلة":"♥ Saved")}saveAll();updateBadges();syncWishBtn();if(document.getElementById("gridOverlay").classList.contains("show"))renderGrid();if(document.getElementById("drawer").classList.contains("show")&&drawerMode==="wish")renderDrawer()}
+function toggleWish(d,k){const i=wish.findIndex(w=>w.d===d&&w.k===k);if(i>=0){wish.splice(i,1);toast(lang==="ar"?"تمت الإزالة":"Removed")}else{wish.push({d,k});toast(lang==="ar"?"♥ أُضيفت للمفضلة":"♥ Saved")}saveAll();updateBadges();syncWishBtn();if(document.getElementById("gridOverlay").classList.contains("show"))renderGrid();if(document.getElementById("drawer").classList.contains("show")&&drawerMode==="wish")renderDrawer()}
 function toggleWishCurrent(){if(open>=0)toggleWish(activeDrop,open)}
 function toast(m){const t=document.getElementById("dToast");t.textContent=m;t.classList.add("show");clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove("show"),2800)}
 function recSize(){const wt=[52,62,72,83,95,110],ht=[160,168,175,182,189,196],mp=(v,t)=>{if(v<=t[0])return 0;if(v>=t[5])return 5;for(let i=0;i<5;i++)if(v>=t[i]&&v<=t[i+1])return i+(v-t[i])/(t[i+1]-t[i]);return 2};return SIZES[Math.max(0,Math.min(5,Math.round(mp(userW,wt)*.68+mp(userH,ht)*.32)))]}
 const govFee=g=>(GOVS.find(x=>x[0]===g)||[0,5000])[1];
-function getTotals(){const cnt=cart.reduce((s,i)=>s+i.qty,0),sub=cart.reduce((s,i)=>s+DROPS[i.d].items[i.k].price*i.qty,0),bundle=cnt>=2?BUNDLE_DISC:0,disc=promoOn?Math.round(sub*(cfg.promoPct/100)/250)*250:0,after=Math.max(0,sub-bundle-disc),ship=sub===0?0:(after>=FREE_SHIP?0:govFee(selGov));return{cnt,sub,bundle,disc,after,ship,total:after+ship}}
+function getTotals(){const cnt=cart.reduce((s,i)=>s+i.qty,0),sub=cart.reduce((s,i)=>{const p=DROPS[i.d]&&DROPS[i.d].items[i.k];return s+(p?p.price*i.qty:0)},0),bundle=cnt>=2?BUNDLE_DISC:0,disc=promoOn?Math.round(sub*(cfg.promoPct/100)/250)*250:0,after=Math.max(0,sub-bundle-disc),ship=sub===0?0:(after>=FREE_SHIP?0:govFee(selGov));return{cnt,sub,bundle,disc,after,ship,total:after+ship}}
 
+/* IMAGE COMPRESSION FOR UPLOADED ADMIN PHOTOS */
+function handleAdminFile(input){
+  const file=input.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement("canvas"),max=520,scale=Math.min(1,max/Math.max(img.width,img.height));
+      c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      pendingUploadImg=c.toDataURL("image/webp",.82);
+      const pv=document.getElementById("admPreview");if(pv){pv.src=pendingUploadImg;pv.style.display="block"}
+      toast("✓ تم تجهيز الصورة");
+    };
+    img.src=ev.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+/* ADMIN LOGIN & ACTIONS */
+function adminLogin(e){
+  e.preventDefault();
+  const em=document.getElementById("lgEmail").value.trim().toLowerCase();
+  const pw=document.getElementById("lgPass").value;
+  if(em===cfg.adminEmail.toLowerCase()&&pw===cfg.adminPass){
+    adminAuth=true;sessionStorage.setItem("tailoo_adm_ok","1");renderDrawer();toast("🔓 أهلاً بك في لوحة المالك");
+  }else toast("❌ الإيميل أو كلمة المرور غير صحيحة");
+}
+function adminLogout(){adminAuth=false;sessionStorage.removeItem("tailoo_adm_ok");renderDrawer();toast("تم تسجيل الخروج")}
+
+function addCustomGarment(e){
+  e.preventDefault();
+  const imgUrl=pendingUploadImg||document.getElementById("niImgUrl").value.trim();
+  if(!imgUrl){toast("⚠️ ارفع صورة للقطعة أو ضع رابط صورة");return}
+  const price=Math.max(1000,Math.round((Number(document.getElementById("niPrice").value)||50000)/250)*250);
+  const item={
+    id:"cst_"+Date.now(),drop:+document.getElementById("niDrop").value,
+    name:document.getElementById("niName").value.trim(),
+    price,customImg:imgUrl,best:document.getElementById("niBest").checked,
+    fabric:document.getElementById("niFab").value.trim()||"قطن فاخر",
+    fabricEn:document.getElementById("niFab").value.trim()||"Premium Cotton",
+    origin:document.getElementById("niOrg").value.trim()||"تركيا",
+    originEn:document.getElementById("niOrg").value.trim()||"Turkey",
+    fit:document.getElementById("niFit").value.trim()||"Oversized",
+    care:document.getElementById("niCare").value.trim()||"30°C cold wash"
+  };
+  customItems.push(item);localStorage.setItem("tailoo_custom_items",JSON.stringify(customItems));
+  pendingUploadImg="";mergeCustomItems();buildRack();if(document.getElementById("gridOverlay").classList.contains("show"))renderGrid();
+  toast(`✓ تمت إضافة «${item.name}» بنجاح!`);renderDrawer();
+}
+function delCustomGarment(id){
+  customItems=customItems.filter(x=>x.id!==id);
+  localStorage.setItem("tailoo_custom_items",JSON.stringify(customItems));
+  mergeCustomItems();buildRack();renderDrawer();toast("تم حذف القطعة");
+}
+function saveAdminContact(){
+  cfg.whatsapp=document.getElementById("adWa").value.replace(/\D/g,"")||DEFAULT_CFG.whatsapp;
+  cfg.location=document.getElementById("adLoc").value.trim()||DEFAULT_CFG.location;
+  cfg.contactEmail=document.getElementById("adEmail").value.trim()||DEFAULT_CFG.contactEmail;
+  cfg.hours=document.getElementById("adHrs").value.trim()||DEFAULT_CFG.hours;
+  cfg.instagram=document.getElementById("adInsta").value.trim();
+  cfg.aboutText=document.getElementById("adAbout").value.trim()||DEFAULT_CFG.aboutText;
+  cfg.promoCode=document.getElementById("adCode").value.trim().toUpperCase()||"TAILOO10";
+  cfg.promoPct=Math.max(1,Math.min(50,Number(document.getElementById("adPct").value)||10));
+  cfg.sheetUrl=document.getElementById("adSheet").value.trim();
+  const ne=document.getElementById("adAdmEmail").value.trim(),np=document.getElementById("adAdmPass").value;
+  if(ne)cfg.adminEmail=ne;if(np&&np.length>=4)cfg.adminPass=np;
+  localStorage.setItem("tailoo_cfg",JSON.stringify(cfg));toast("✓ تم حفظ بيانات التواصل والإعدادات!");
+}
+function setItemPrice(d,k,v){const p=Math.max(1000,Number(v)||1000);DROPS[d].items[k].price=p;if(DROPS[d].items[k].isCustom){const ci=customItems.find(x=>x.id===DROPS[d].items[k].id);if(ci){ci.price=p;localStorage.setItem("tailoo_custom_items",JSON.stringify(customItems))}}else{savedPrices[`${d}_${k}`]=p;localStorage.setItem("tailoo_prices",JSON.stringify(savedPrices))}if(hov>=0)layout();if(open>=0)fill(open)}
+function resetAdmin(){if(confirm("استعادة الإعدادات والأسعار الافتراضية؟")){localStorage.removeItem("tailoo_cfg");localStorage.removeItem("tailoo_prices");localStorage.removeItem("tailoo_custom_items");location.reload()}}
+function exportHTML(){
+  const seedData={cfg,prices:savedPrices,custom:customItems};
+  const clone=document.documentElement.cloneNode(true);
+  const seedEl=clone.querySelector("#tailooSeed");
+  if(seedEl)seedEl.textContent=`window.__TAILOO_SEED__=${JSON.stringify(seedData)};`;
+  const pre=clone.querySelector("#preloader");if(pre)pre.classList.remove("hide");
+  const b=new Blob(["<!DOCTYPE html>\n"+clone.outerHTML],{type:"text/html;charset=utf-8"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download="index.html";a.click();URL.revokeObjectURL(a.href);
+  toast("📥 تم تنزيل index.html شاملاً كل تعديلاتك وصورك!");
+}
+
+/* DRAWER */
 function openDrawer(m){drawerMode=m;lastOrder=null;document.getElementById("drawerMask").classList.add("show");document.getElementById("drawer").classList.add("show");renderDrawer()}
 function closeDrawer(){document.getElementById("drawerMask").classList.remove("show");document.getElementById("drawer").classList.remove("show")}
 
 function renderDrawer(){
   const title=document.getElementById("dTitle"),body=document.getElementById("dBody"),foot=document.getElementById("dFoot");
-  const rec=recSize(),idx=open>=0?open:(hov>=0?hov:0),it=ITEMS[idx];
+  const rec=recSize(),idx=Math.min(open>=0?open:(hov>=0?hov:0),ITEMS.length-1),it=ITEMS[idx];
 
   if(drawerMode==="about"){
     title.textContent=lang==="ar"?"عن Tailoo":"About Tailoo";
-    body.innerHTML=`<div class="d-box" style="line-height:1.9;font-size:13.5px"><strong style="font-size:16px;display:block;margin-bottom:5px">Tailoo — Limited Run</strong>${lang==="ar"?"18 قطعة حقيقية بخامات فاخرة من تركيا وإيطاليا والبرتغال واليابان. جميع الأسعار بالدينار العراقي (د.ع) مع خصم باقة القطعتين 10,000 د.ع وتوصيل لجميع محافظات العراق.":"18 authentic streetwear drops crafted in Turkey, Italy, Portugal & Japan. Priced in IQD with bundle discounts & delivery across all 18 Iraqi governorates."}</div><button class="d-cta ghost" onclick="drawerMode='admin';renderDrawer()">⚙ ${lang==="ar"?"لوحة تحكم المالك (Admin)":"Owner Admin Panel"}</button>`;
+    body.innerHTML=`<div class="d-box" style="line-height:1.9;font-size:13.5px"><strong style="font-size:16px;display:block;margin-bottom:5px">Tailoo — Limited Run</strong>${lang==="ar"?cfg.aboutText:(cfg.aboutTextEn||cfg.aboutText)}</div><button class="d-cta ghost" onclick="drawerMode='admin';renderDrawer()">⚙ ${lang==="ar"?"لوحة تحكم المالك (Admin)":"Owner Admin Panel"}</button>`;
     foot.innerHTML=`<button class="d-cta ghost" onclick="closeDrawer()">${tr("close")}</button>`;return;
   }
   if(drawerMode==="contact"){
     title.textContent=tr("contact");
-    body.innerHTML=`<div class="d-box" style="line-height:2;font-size:13.5px"><div>📍 ${lang==="ar"?"العراق — بغداد (توصيل لكل المحافظات)":"Baghdad, Iraq (All 18 governorates)"}</div><div>📱 WhatsApp: <span dir="ltr">+${cfg.whatsapp}</span></div><div>✉️ hello@tailoo.shop</div><div>🕒 10:00 – 23:00</div></div><a class="d-cta wa" href="https://wa.me/${cfg.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>`;
+    body.innerHTML=`<div class="d-box" style="line-height:2.05;font-size:13.5px"><div>📍 ${lang==="ar"?cfg.location:(cfg.locationEn||cfg.location)}</div><div>📱 WhatsApp: <span dir="ltr">+${cfg.whatsapp}</span></div><div>✉️ ${cfg.contactEmail}</div>${cfg.instagram?`<div>📸 Instagram: <span dir="ltr">${cfg.instagram}</span></div>`:""}<div>🕒 ${cfg.hours}</div></div><a class="d-cta wa" href="https://wa.me/${cfg.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>`;
     foot.innerHTML=`<button class="d-cta ghost" onclick="closeDrawer()">${tr("close")}</button>`;return;
   }
+
+  /* ADMIN LOGIN + FULL DASHBOARD */
   if(drawerMode==="admin"){
-    title.textContent="⚙ Admin Panel — Tailoo";
-    body.innerHTML=`
-      <div class="d-box" style="display:flex;flex-direction:column;gap:8px">
-        <div class="d-lbl"><span>رقم الواتساب</span><b>بدون +</b></div>
-        <input class="d-field" id="adWa" value="${cfg.whatsapp}"/>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-          <input class="d-field" id="adCode" value="${cfg.promoCode}" placeholder="Code"/>
-          <input class="d-field" id="adPct" type="number" value="${cfg.promoPct}" placeholder="%"/>
-        </div>
-        <div class="d-lbl" style="margin:4px 0 0"><span>رابط Google Sheets (اختياري)</span></div>
-        <input class="d-field" id="adSheet" value="${cfg.sheetUrl||''}" placeholder="https://script.google.com/macros/s/.../exec"/>
-        <button class="g-add" style="padding:7px" onclick="navigator.clipboard?.writeText(GAS_SNIPPET);toast('✓ تم نسخ كود Google Sheets')">📋 نسخ كود Google Apps Script</button>
-        <button class="d-cta" onclick="saveAdminCfg()">حفظ الإعدادات</button>
-      </div>
-      <div class="d-box"><div class="d-lbl"><span>تعديل أسعار القطع (د.ع)</span></div>${DROPS.map((dr,d)=>dr.items.map((p,k)=>`<div class="adm-row"><span>${p.name}</span><input type="number" step="500" value="${p.price}" onchange="setItemPrice(${d},${k},this.value)"/></div>`).join("")).join("")}</div>`;
-    foot.innerHTML=`<div style="display:flex;gap:6px"><button class="d-cta ghost" onclick="exportHTML()">📥 تنزيل index.html</button><button class="d-cta" onclick="resetAdmin()">استعادة</button></div>`;return;
+    if(!adminAuth){
+      title.textContent="🔐 تسجيل دخول المالك";
+      body.innerHTML=`
+        <form class="d-box" onsubmit="adminLogin(event)" style="display:flex;flex-direction:column;gap:10px;padding:18px">
+          <div style="text-align:center;margin-bottom:4px">
+            <div style="font-family:'UnifrakturMaguntia',serif;font-size:38px;line-height:1">Tailoo</div>
+            <div style="font-size:12px;color:var(--mute);margin-top:4px">لوحة تحكم المالك — أدخل بريدك الإلكتروني وكلمة المرور</div>
+          </div>
+          <input class="d-field" type="email" required id="lgEmail" placeholder="البريد الإلكتروني (admin@tailoo.shop)"/>
+          <input class="d-field" type="password" required id="lgPass" placeholder="كلمة المرور"/>
+          <button class="d-cta" type="submit">دخول إلى لوحة التحكم</button>
+          <div style="font-size:11px;color:var(--mute);text-align:center">البيانات الافتراضية للتجربة:<br/><b dir="ltr">admin@tailoo.shop</b> / <b dir="ltr">tailoo2025</b></div>
+        </form>`;
+      foot.innerHTML=`<button class="d-cta ghost" onclick="closeDrawer()">إغلاق</button>`;return;
+    }
+
+    title.innerHTML=`⚙ لوحة المالك`;
+    const aTabs=`<div class="d-tabs three">
+      <button class="d-tab ${adminTab==='add'?'active':''}" onclick="adminTab='add';renderDrawer()">+ إضافة ملابس</button>
+      <button class="d-tab ${adminTab==='contact'?'active':''}" onclick="adminTab='contact';renderDrawer()">التواصل والإعدادات</button>
+      <button class="d-tab ${adminTab==='prices'?'active':''}" onclick="adminTab='prices';renderDrawer()">الأسعار (${totalCount()})</button>
+    </div>`;
+
+    if(adminTab==="add"){
+      body.innerHTML=aTabs+`
+        <form class="d-box" onsubmit="addCustomGarment(event)" style="display:flex;flex-direction:column;gap:8px">
+          <div class="d-lbl"><span>إضافة قطعة جديدة للمتجر</span><b>Drop</b></div>
+          <input class="d-field" required id="niName" placeholder="اسم القطعة (مثال: Vintage Boxy Hoodie)"/>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <input class="d-field" required type="number" step="500" min="1000" id="niPrice" placeholder="السعر (د.ع)" value="55000"/>
+            <select class="d-field" id="niDrop"><option value="0">Drop 01 — الأساسية</option><option value="1">Drop 02 — جديدة</option></select>
+          </div>
+          <label class="upload-box">
+            <input type="file" accept="image/*" style="display:none" onchange="handleAdminFile(this)"/>
+            📷 اضغط لرفع صورة القطعة من جهازك / جوالك
+            <img id="admPreview" class="adm-preview" style="display:${pendingUploadImg?'block':'none'}" src="${pendingUploadImg}"/>
+          </label>
+          <input class="d-field" id="niImgUrl" placeholder="أو ضع رابط صورة مباشر (https://...)"/>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <input class="d-field" id="niFab" placeholder="نوع القماش (مثال: قطن 300 GSM)"/>
+            <input class="d-field" id="niOrg" placeholder="المنشأ (مثال: تركيا)"/>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <input class="d-field" id="niFit" placeholder="القَصّة (Oversized)"/>
+            <input class="d-field" id="niCare" placeholder="العناية (غسيل 30°C)"/>
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer"><input type="checkbox" id="niBest"/> تمييز بشارة «الأكثر مبيعاً» ★</label>
+          <button class="d-cta" type="submit">+ نشر القطعة فوراً في المتجر</button>
+        </form>
+        ${customItems.length?`<div class="d-box"><div class="d-lbl"><span>القطع المضافة (${customItems.length})</span></div>${customItems.map(c=>`<div class="adm-row"><span>${c.name} — <b>${fmt(c.price)}</b></span><button class="g-add" style="background:var(--red);color:#fff" onclick="delCustomGarment('${c.id}')">حذف</button></div>`).join("")}</div>`:""}`;
+    }else if(adminTab==="contact"){
+      body.innerHTML=aTabs+`
+        <div class="d-box" style="display:flex;flex-direction:column;gap:7px">
+          <div class="d-lbl"><span>تعديل بيانات التواصل (Contact)</span></div>
+          <input class="d-field" id="adWa" value="${cfg.whatsapp}" placeholder="رقم واتساب بدون +"/>
+          <input class="d-field" id="adLoc" value="${cfg.location}" placeholder="الموقع / العنوان"/>
+          <input class="d-field" id="adEmail" value="${cfg.contactEmail}" placeholder="البريد الإلكتروني للتواصل"/>
+          <input class="d-field" id="adInsta" value="${cfg.instagram||''}" placeholder="حساب إنستغرام"/>
+          <input class="d-field" id="adHrs" value="${cfg.hours}" placeholder="أوقات العمل"/>
+          <div class="d-lbl" style="margin:4px 0 0"><span>نبذة المتجر (About)</span></div>
+          <textarea class="d-field" id="adAbout" rows="3">${cfg.aboutText}</textarea>
+          <div class="d-lbl" style="margin:4px 0 0"><span>كود الخصم ونسبته %</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <input class="d-field" id="adCode" value="${cfg.promoCode}"/>
+            <input class="d-field" id="adPct" type="number" value="${cfg.promoPct}"/>
+          </div>
+          <input class="d-field" id="adSheet" value="${cfg.sheetUrl||''}" placeholder="رابط Google Sheets (اختياري)"/>
+          <button class="g-add" style="padding:6px" onclick="navigator.clipboard?.writeText(GAS_SNIPPET);toast('✓ تم نسخ كود Google Sheets')">📋 نسخ كود Google Apps Script</button>
+          <div class="d-lbl" style="margin:6px 0 0"><span>تغيير دخول المالك</span></div>
+          <input class="d-field" type="email" id="adAdmEmail" value="${cfg.adminEmail}" placeholder="إيميل المالك"/>
+          <input class="d-field" type="password" id="adAdmPass" placeholder="كلمة مرور جديدة (اتركه فارغاً للإبقاء)"/>
+          <button class="d-cta" onclick="saveAdminContact()">حفظ جميع التعديلات ✓</button>
+        </div>`;
+    }else{
+      body.innerHTML=aTabs+`<div class="d-box"><div class="d-lbl"><span>تعديل أسعار جميع القطع (د.ع)</span></div>${DROPS.map((dr,d)=>dr.items.map((p,k)=>`<div class="adm-row"><span>${p.name}</span><input type="number" step="500" value="${p.price}" onchange="setItemPrice(${d},${k},this.value)"/></div>`).join("")).join("")}</div>`;
+    }
+    foot.innerHTML=`<div style="display:flex;gap:6px;margin-bottom:6px"><button class="d-cta ghost" onclick="exportHTML()">📥 تنزيل index.html المحدّث</button><button class="d-cta" style="width:auto;padding:0 14px" onclick="resetAdmin()">استعادة</button></div><button class="d-cta" style="background:transparent;border:1px solid var(--line);color:var(--ink);height:34px;font-size:12px" onclick="adminLogout()">تسجيل الخروج</button>`;
+    return;
   }
 
   title.textContent="Tailoo";
   const tabs=`<div class="d-tabs"><button class="d-tab ${drawerMode==='avail'?'active':''}" onclick="drawerMode='avail';lastOrder=null;renderDrawer()">${tr("tabDet")}</button><button class="d-tab ${drawerMode==='wish'?'active':''}" onclick="drawerMode='wish';renderDrawer()">${tr("tabWish")} (${wish.length})</button><button class="d-tab ${drawerMode==='bag'?'active':''}" onclick="drawerMode='bag';renderDrawer()">${tr("tabBag")} (${cart.reduce((s,i)=>s+i.qty,0)})</button><button class="d-tab ${drawerMode==='orders'?'active':''}" onclick="drawerMode='orders';renderDrawer()">${tr("tabOrd")} (${orders.length})</button></div>`;
 
   if(drawerMode==="avail"){
-    const key=`${activeDrop}_${idx}`,revs=reviews[key]||[];
-    const ch=SIZE_CHARTS[detectType(it.name)];
+    const key=`${activeDrop}_${idx}`,revs=reviews[key]||[],ch=SIZE_CHARTS[detectType(it.name)];
     const lk1={d:activeDrop,k:(idx+1)%N},lk2={d:activeDrop===0?1:0,k:idx%DROPS[activeDrop===0?1:0].items.length};
     body.innerHTML=tabs+`
       <div class="d-box">
@@ -694,20 +844,13 @@ function renderDrawer(){
       <div class="d-box"><div class="d-lbl"><span>${tr("chooseSz")}</span><b>${selSize}</b></div><div class="sz-grid">${SIZES.map(s=>`<button class="sz-btn ${s===rec?'rec':''} ${s===selSize?'active':''}" onclick="selSize='${s}';if(open>=0)fill(open);renderDrawer()">${s}</button>`).join("")}</div></div>
       <div class="d-box">
         <div class="d-lbl"><span>📐 ${tr("chartTitle")}</span><b>${lang==="ar"?ch.ar:ch.en}</b></div>
-        <table class="sz-chart">
-          <thead><tr><th>${tr("szCol")}</th><th>${tr("chestCol")} (cm)</th><th>${tr("lenCol")} (cm)</th><th>${tr("shCol")} (cm)</th></tr></thead>
-          <tbody>${ch.rows.map(r=>`<tr class="${r[0]===selSize?'hl':''}"><td>${r[0]} ${r[0]===rec?'✓':''}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody>
-        </table>
+        <table class="sz-chart"><thead><tr><th>${tr("szCol")}</th><th>${tr("chestCol")} (cm)</th><th>${tr("lenCol")} (cm)</th><th>${tr("shCol")} (cm)</th></tr></thead><tbody>${ch.rows.map(r=>`<tr class="${r[0]===selSize?'hl':''}"><td>${r[0]} ${r[0]===rec?'✓':''}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table>
       </div>
       <div class="d-box"><div class="d-lbl"><span>✨ ${tr("look")}</span><b>2</b></div><div class="look-grid">${[lk1,lk2].map(l=>{const p=DROPS[l.d].items[l.k];return`<div class="look-card" onclick="previewFromGrid(${l.d},${l.k});${isPortraitMobile()?'':'closeDrawer()'}"><div class="look-pic" data-d="${l.d}" data-k="${l.k}"></div><div style="font-size:11px;font-weight:700">${p.name}</div><div style="font-size:11px;color:var(--red);font-weight:800">${fmt(p.price)}</div></div>`}).join("")}</div></div>
       <div class="d-box">
         <div class="d-lbl"><span>⭐ ${tr("revs")} (${revs.length})</span><span class="stars">★★★★★</span></div>
         ${revs.map(v=>`<div class="rev-item"><b>${v.n}</b> <span class="stars">${"★".repeat(v.r)}</span><div style="color:var(--mute)">${v.t}</div></div>`).join("")}
-        <form onsubmit="addReview(event,'${key}')" style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
-          <input class="d-field" required id="rvName" placeholder="${tr("revName")}"/>
-          <input class="d-field" required id="rvTxt" placeholder="${tr("revTxt")}"/>
-          <button class="g-add" style="padding:7px" type="submit">${tr("sendRev")}</button>
-        </form>
+        <form onsubmit="addReview(event,'${key}')" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"><input class="d-field" required id="rvName" placeholder="${tr("revName")}"/><input class="d-field" required id="rvTxt" placeholder="${tr("revTxt")}"/><button class="g-add" style="padding:7px" type="submit">${tr("sendRev")}</button></form>
       </div>`;
     body.querySelectorAll(".d-prev-pic").forEach(el=>paint(el,DROPS[+el.dataset.d].items[+el.dataset.k],76,80));
     body.querySelectorAll(".look-pic").forEach(el=>paint(el,DROPS[+el.dataset.d].items[+el.dataset.k],78,82));
@@ -715,14 +858,14 @@ function renderDrawer(){
   }
 
   if(drawerMode==="wish"){
-    body.innerHTML=tabs+(!wish.length?`<div class="d-box" style="text-align:center;padding:26px;color:var(--mute)">♡ ${tr("emptyWish")}</div>`:`<div>${wish.map(w=>{const p=DROPS[w.d].items[w.k];return`<div class="d-item"><div class="d-thumb" data-d="${w.d}" data-k="${w.k}"></div><div><div style="font-size:12.5px;font-weight:700">${p.name}</div><div style="font-size:11px;color:var(--red);font-weight:700">${fmt(p.price)}</div></div><div style="display:flex;flex-direction:column;gap:4px"><button class="g-add" onclick="addToBag(${w.d},${w.k})">+ ${tr("tabBag")}</button><button style="font-size:11px;color:var(--mute)" onclick="toggleWish(${w.d},${w.k})">×</button></div></div>`}).join("")}</div>`);
+    body.innerHTML=tabs+(!wish.length?`<div class="d-box" style="text-align:center;padding:26px;color:var(--mute)">♡ ${tr("emptyWish")}</div>`:`<div>${wish.map(w=>{const p=DROPS[w.d]&&DROPS[w.d].items[w.k];if(!p)return"";return`<div class="d-item"><div class="d-thumb" data-d="${w.d}" data-k="${w.k}"></div><div><div style="font-size:12.5px;font-weight:700">${p.name}</div><div style="font-size:11px;color:var(--red);font-weight:700">${fmt(p.price)}</div></div><div style="display:flex;flex-direction:column;gap:4px"><button class="g-add" onclick="addToBag(${w.d},${w.k})">+ ${tr("tabBag")}</button><button style="font-size:11px;color:var(--mute)" onclick="toggleWish(${w.d},${w.k})">×</button></div></div>`}).join("")}</div>`);
     body.querySelectorAll(".d-thumb").forEach(el=>paint(el,DROPS[+el.dataset.d].items[+el.dataset.k],54,56));
     foot.innerHTML=`<button class="d-cta ghost" onclick="openGrid();closeDrawer()">${tr("browse")}</button>`;return;
   }
 
   if(drawerMode==="orders"){
     body.innerHTML=tabs+(!orders.length?`<div class="d-box" style="text-align:center;padding:26px;color:var(--mute)">🧾 ${tr("emptyOrd")}</div>`:
-      orders.map((o,oi)=>`<div class="d-box"><div class="d-lbl"><b>${o.code}</b><span>${o.date}</span></div><div style="font-size:11.5px;color:var(--mute);margin-bottom:6px">${o.items.map(x=>`${DROPS[x.d].items[x.k].name} (${x.size}×${x.qty})`).join(" • ")}</div><div style="display:flex;justify-content:space-between;align-items:center"><strong style="color:var(--red)">${fmt(o.total)}</strong><button class="g-add" onclick="reorder(${oi})">${tr("reorder")}</button></div></div>`).join(""));
+      orders.map((o,oi)=>`<div class="d-box"><div class="d-lbl"><b>${o.code}</b><span>${o.date}</span></div><div style="font-size:11.5px;color:var(--mute);margin-bottom:6px">${o.items.map(x=>`${(DROPS[x.d]&&DROPS[x.d].items[x.k]?DROPS[x.d].items[x.k].name:"Item")} (${x.size}×${x.qty})`).join(" • ")}</div><div style="display:flex;justify-content:space-between;align-items:center"><strong style="color:var(--red)">${fmt(o.total)}</strong><button class="g-add" onclick="reorder(${oi})">${tr("reorder")}</button></div></div>`).join(""));
     foot.innerHTML=`<button class="d-cta ghost" onclick="closeDrawer()">${tr("close")}</button>`;return;
   }
 
@@ -735,7 +878,7 @@ function renderDrawer(){
   body.innerHTML=tabs+
     `<div class="d-box"><div style="font-size:11.5px;font-weight:700">${t.after>=FREE_SHIP?tr("freeShipOk"):`${tr("freeShipAdd")} ${fmt(Math.max(0,FREE_SHIP-t.after))}`}</div><div class="ship-track"><div class="ship-fill" style="width:${Math.min(100,t.after/FREE_SHIP*100)}%"></div></div><div style="font-size:11px;color:${t.bundle?'var(--green)':'var(--gold)'};margin-top:6px;font-weight:700">${t.bundle?tr("bundleOk"):tr("bundleAdd")}</div></div>`+
     (!cart.length?`<div class="d-box" style="text-align:center;padding:24px;color:var(--mute)">${tr("emptyBag")}</div>`:
-    `<div>${cart.map((c,i)=>{const p=DROPS[c.d].items[c.k];return`<div class="d-item"><div class="d-thumb" data-d="${c.d}" data-k="${c.k}"></div><div><div style="font-size:12.5px;font-weight:700">${p.name}</div><div style="font-size:11px;color:var(--mute)">${c.size} • ${fmt(p.price)}</div></div><div class="qty"><button onclick="chgQty(${i},-1)">−</button><b>${c.qty}</b><button onclick="chgQty(${i},1)">+</button></div></div>`}).join("")}</div>
+    `<div>${cart.map((c,i)=>{const p=DROPS[c.d]&&DROPS[c.d].items[c.k];if(!p)return"";return`<div class="d-item"><div class="d-thumb" data-d="${c.d}" data-k="${c.k}"></div><div><div style="font-size:12.5px;font-weight:700">${p.name}</div><div style="font-size:11px;color:var(--mute)">${c.size} • ${fmt(p.price)}</div></div><div class="qty"><button onclick="chgQty(${i},-1)">−</button><b>${c.qty}</b><button onclick="chgQty(${i},1)">+</button></div></div>`}).join("")}</div>
     <form id="coForm" class="d-box" onsubmit="placeOrder(event)" style="display:flex;flex-direction:column;gap:7px">
       <div class="d-lbl" style="margin:0"><span>${tr("delInfo")}</span><b>${tr("allIraq")}</b></div>
       <input class="d-field" required id="cName" placeholder="${tr("namePh")}"/>
@@ -759,7 +902,7 @@ function addReview(e,key){e.preventDefault();const n=document.getElementById("rv
 function applyPromo(){if((document.getElementById("promoIn").value||"").trim().toUpperCase()===cfg.promoCode.toUpperCase()){promoOn=true;toast(`🎉 -${cfg.promoPct}%`);renderDrawer()}else toast(`⚠️ ${cfg.promoCode}`)}
 function addToBag(d,k){playTick(700,.06);const ex=cart.find(i=>i.d===d&&i.k===k&&i.size===selSize);if(ex)ex.qty++;else cart.push({d,k,size:selSize,qty:1});saveAll();updateBadges();toast(`✓ ${DROPS[d].items[k].name} (${selSize})`);drawerMode="bag";lastOrder=null;if(document.getElementById("drawer").classList.contains("show"))renderDrawer();else openDrawer("bag")}
 function chgQty(i,delta){cart[i].qty+=delta;if(cart[i].qty<=0)cart.splice(i,1);saveAll();updateBadges();renderDrawer()}
-function reorder(oi){orders[oi].items.forEach(x=>{const ex=cart.find(i=>i.d===x.d&&i.k===x.k&&i.size===x.size);if(ex)ex.qty+=x.qty;else cart.push({...x})});saveAll();updateBadges();drawerMode="bag";renderDrawer();toast("✓ تمت إعادة الطلب للسلة")}
+function reorder(oi){orders[oi].items.forEach(x=>{if(!DROPS[x.d]||!DROPS[x.d].items[x.k])return;const ex=cart.find(i=>i.d===x.d&&i.k===x.k&&i.size===x.size);if(ex)ex.qty+=x.qty;else cart.push({...x})});saveAll();updateBadges();drawerMode="bag";renderDrawer();toast("✓ تمت إعادة الطلب للسلة")}
 
 function placeOrder(e){
   e.preventDefault();
@@ -768,33 +911,17 @@ function placeOrder(e){
   const lines=cart.map(c=>`• ${DROPS[c.d].items[c.k].name} (${c.size}) × ${c.qty} = ${fmt(DROPS[c.d].items[c.k].price*c.qty)}`).join("\n");
   const txt=`طلب جديد من Tailoo 🛍️\nرقم الطلب: ${code}\nالاسم: ${n}\nالهاتف: ${ph}\nالعنوان: ${selGov} — ${ad}\nالدفع: ${payMethod}\n\nالقطع:\n${lines}\n\nخصم الباقة: ${fmt(t.bundle)}\nكود الخصم: ${fmt(t.disc)}\nالتوصيل: ${t.ship===0?'مجاني':fmt(t.ship)}\nالإجمالي: ${fmt(t.total)}`;
   const url=`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(txt)}`;
-  /* Optional silent Google Sheets backup */
-  if(cfg.sheetUrl){
-    fetch(cfg.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,name:n,phone:ph,gov:selGov,addr:ad,pay:payMethod,items:itemsText,total:t.total})}).catch(()=>{});
-  }
+  if(cfg.sheetUrl){fetch(cfg.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,name:n,phone:ph,gov:selGov,addr:ad,pay:payMethod,items:itemsText,total:t.total})}).catch(()=>{})}
   orders.unshift({code,date:new Date().toLocaleDateString("ar-IQ"),items:cart.map(x=>({...x})),total:t.total});
-  lastOrder={code,url,txt};cart=[];promoOn=false;saveAll();updateBadges();renderDrawer();
-  window.open(url,"_blank","noopener");toast(`🎉 ${code}`);
+  lastOrder={code,url,txt};cart=[];promoOn=false;saveAll();updateBadges();renderDrawer();window.open(url,"_blank","noopener");toast(`🎉 ${code}`);
 }
-
-function saveAdminCfg(){
-  cfg.whatsapp=document.getElementById("adWa").value.replace(/\D/g,"")||DEFAULT_CFG.whatsapp;
-  cfg.promoCode=document.getElementById("adCode").value.trim().toUpperCase()||"TAILOO10";
-  cfg.promoPct=Math.max(1,Math.min(50,Number(document.getElementById("adPct").value)||10));
-  cfg.sheetUrl=document.getElementById("adSheet").value.trim();
-  localStorage.setItem("tailoo_cfg",JSON.stringify(cfg));toast("✓ تم حفظ إعدادات المتجر");
-}
-function setItemPrice(d,k,v){const p=Math.max(1000,Number(v)||1000);DROPS[d].items[k].price=p;savedPrices[`${d}_${k}`]=p;localStorage.setItem("tailoo_prices",JSON.stringify(savedPrices));if(hov>=0)layout();if(open>=0)fill(open)}
-function resetAdmin(){localStorage.removeItem("tailoo_cfg");localStorage.removeItem("tailoo_prices");location.reload()}
-function exportHTML(){const b=new Blob(["<!DOCTYPE html>\n"+document.documentElement.outerHTML],{type:"text/html;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="index.html";a.click();URL.revokeObjectURL(a.href);toast("📥 تم تنزيل index.html")}
 
 (function runPreloader(){
   const pre=document.getElementById("preloader"),fillEl=document.getElementById("preFill"),pctEl=document.getElementById("prePct");
   let prog=12,done=false;
   const finish=()=>{if(done)return;done=true;clearInterval(iv);fillEl.style.width="100%";pctEl.textContent="READY • 100%";setTimeout(()=>{pre.classList.add("hide");openFromHash()},220)};
   const iv=setInterval(()=>{if(prog<88){prog+=Math.floor(Math.random()*14)+6;if(prog>88)prog=88;fillEl.style.width=prog+"%";pctEl.textContent=`LOADING DROP • ${prog}%`}},140);
-  const im=new Image();im.onload=finish;im.onerror=finish;im.src=SHEET;
-  setTimeout(finish,2400);
+  const im=new Image();im.onload=finish;im.onerror=finish;im.src=SHEET;setTimeout(finish,2400);
 })();
 
 applyTheme(localStorage.getItem("tailoo_theme")==="light");
