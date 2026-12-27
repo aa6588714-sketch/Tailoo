@@ -6,10 +6,6 @@
 <title>Tailoo</title>
 <meta name="description" content="Tailoo — Limited run streetwear with 3D chrome clothing rail, real fabric details, smart sizing (XS–XXL) & Iraq delivery in IQD."/>
 <meta name="theme-color" content="#0b0b0c"/>
-<meta property="og:title" content="Tailoo — Limited Run Streetwear"/>
-<meta property="og:description" content="Explore real streetwear drops on an interactive 3D chrome rail. Smart sizing & Iraq delivery (د.ع)."/>
-<meta property="og:image" content="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_130252_7b1b8485-d5c5-440c-8921-f5ae01054c6a.png&w=2048&q=90"/>
-<link rel="preload" as="image" href="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_130252_7b1b8485-d5c5-440c-8921-f5ae01054c6a.png&w=2048&q=90"/>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0b0c'/%3E%3Cpath d='M16 18h32v8H36v22h-8V26H16z' fill='%23f1efec'/%3E%3Ccircle cx='48' cy='46' r='6' fill='%23b3121b'/%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -18,28 +14,50 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
-:root{--bg:#0b0b0c;--art-mid:#18181a;--ink:#f1efec;--mute:#8d8a86;--red:#b3121b;--panel:#121215;--panel-alt:#0d0d10;--card:rgba(241,239,236,.035);--line:rgba(241,239,236,.15);--pill-b:rgba(241,239,236,.6);--arr-b:rgba(241,239,236,.5);--rail-grad:linear-gradient(180deg,#fafafa 0%,#b9bcc1 28%,#5d6066 55%,#a9adb3 78%,#e6e7e9 100%);--rail-sh:0 10px 18px rgba(0,0,0,.45);--logo-grad:linear-gradient(105deg,#f1efec 0%,#f1efec 34%,#fff 46%,#9fa3ab 52%,#f1efec 64%,#f1efec 100%);--shadow-a:rgba(0,0,0,.55);--big-sh:rgba(0,0,0,.6);--green:#26b482;--gold:#e8b34b}
-body.light{--bg:#e9e5dc;--art-mid:#fff;--ink:#121214;--mute:#635f59;--panel:#faf8f4;--panel-alt:#efeae0;--card:rgba(18,18,20,.035);--line:rgba(18,18,20,.14);--pill-b:rgba(18,18,20,.48);--arr-b:rgba(18,18,20,.42);--rail-grad:linear-gradient(180deg,#f5f6f8 0%,#aeb2b8 30%,#4e5259 58%,#9da2aa 82%,#dfe1e5 100%);--rail-sh:0 10px 22px rgba(0,0,0,.2);--logo-grad:linear-gradient(105deg,#121214 0%,#121214 34%,#6d7179 47%,#121214 58%,#121214 100%);--shadow-a:rgba(0,0,0,.24);--big-sh:rgba(0,0,0,.28);--green:#16825b;--gold:#b68112}
+:root{
+  --bg:#0b0b0c;--art-mid:#18181a;--ink:#f1efec;--mute:#8d8a86;--red:#b3121b;
+  --panel:#121215;--panel-alt:#0d0d10;--card:rgba(241,239,236,.035);--line:rgba(241,239,236,.15);
+  --pill-b:rgba(241,239,236,.6);--arr-b:rgba(241,239,236,.5);
+  --rail-grad:linear-gradient(180deg,#fafafa 0%,#b9bcc1 28%,#5d6066 55%,#a9adb3 78%,#e6e7e9 100%);
+  --rail-sh:0 10px 18px rgba(0,0,0,.45);
+  --logo-grad:linear-gradient(105deg,#f1efec 0%,#f1efec 34%,#fff 46%,#9fa3ab 52%,#f1efec 64%,#f1efec 100%);
+  --shadow-a:rgba(0,0,0,.55);--big-sh:rgba(0,0,0,.6);--green:#26b482;--gold:#e8b34b;
+}
+body.light{
+  --bg:#e9e5dc;--art-mid:#fff;--ink:#121214;--mute:#635f59;
+  --panel:#faf8f4;--panel-alt:#efeae0;--card:rgba(18,18,20,.035);--line:rgba(18,18,20,.14);
+  --pill-b:rgba(18,18,20,.48);--arr-b:rgba(18,18,20,.42);
+  --rail-grad:linear-gradient(180deg,#f5f6f8 0%,#aeb2b8 30%,#4e5259 58%,#9da2aa 82%,#dfe1e5 100%);
+  --rail-sh:0 10px 22px rgba(0,0,0,.2);
+  --logo-grad:linear-gradient(105deg,#121214 0%,#121214 34%,#6d7179 47%,#121214 58%,#121214 100%);
+  --shadow-a:rgba(0,0,0,.24);--big-sh:rgba(0,0,0,.28);--green:#16825b;--gold:#b68112;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:var(--bg);transition:background .35s,color .35s}
 body{color:var(--ink);font-family:"Inter","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
 button,input,select,textarea{font:inherit;color:inherit;background:none;border:0}
 button{cursor:pointer}
-#preloader{position:fixed;inset:0;background:#0b0b0c;color:#f1efec;display:grid;place-items:center;transition:opacity .5s,visibility .5s}
+
+#preloader{position:fixed;inset:0;background:#0b0b0c;color:#f1efec;display:grid;place-items:center;z-index:9999;transition:opacity .4s ease,visibility .4s}
 #preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
-.pre-logo{font-family:"UnifrakturMaguntia",serif;font-size:64px;line-height:1;background:linear-gradient(105deg,#f1efec 32%,#fff 48%,#8d9096 54%,#f1efec 68%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tSheen 2.4s ease-in-out infinite}
+.pre-box{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pre-logo{font-family:"UnifrakturMaguntia",serif;font-size:64px;line-height:1;background:linear-gradient(105deg,#f1efec 32%,#fff 48%,#8d9096 54%,#f1efec 68%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .pre-track{width:190px;height:3px;border-radius:99px;background:rgba(241,239,236,.15);overflow:hidden;margin:14px auto 10px}
-.pre-fill{height:100%;width:12%;border-radius:99px;background:linear-gradient(90deg,var(--red),#f1efec);transition:width .3s}
+.pre-fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--red),#f1efec);animation:preAnim 1.2s ease-in-out infinite}
+@keyframes preAnim{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 .pre-pct{font-size:11px;letter-spacing:.2em;color:var(--mute);text-align:center}
+
 #art{position:absolute;width:1500px;height:1000px;transform-origin:0 0;background:radial-gradient(ellipse 70% 55% at 50% 40%,var(--art-mid) 0%,var(--bg) 100%)}
 .ui{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
 .pill{height:34px;padding:0 20px;border:1px solid var(--pill-b);border-radius:40px;display:inline-grid;place-items:center;transition:background .22s,color .22s}
 .pill:hover{background:var(--ink);color:var(--bg)}
 .dim{transition:opacity .7s cubic-bezier(.2,.8,.2,1),filter .7s}
+
 .hdr-chip{position:absolute;top:38px;height:32px;padding:0 12px;border-radius:40px;border:1px solid var(--pill-b);font-family:"Cairo","Inter",sans-serif;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
 .hdr-chip:hover{background:var(--ink);color:var(--bg)}
 #about{position:absolute;left:46px;top:46px}#themeBtn{left:122px}#soundBtn{left:200px}
 #langBtn{right:262px}#gridToggleTop{right:140px}#contact{position:absolute;right:46px;top:46px}
+
 #logo{position:absolute;left:50%;top:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .logo-row{display:flex;align-items:center;gap:10px}
 .logo-crest{width:28px;height:28px;color:var(--red);animation:crestSpin 7s ease-in-out infinite}
@@ -50,32 +68,39 @@ button{cursor:pointer}
 @keyframes tSheen{0%{background-position:120% 0}55%,100%{background-position:-140% 0}}
 @keyframes tFloat{50%{transform:translateY(-2.5px)}}
 @keyframes stRun{to{stroke-dashoffset:-22}}
+
 #dropNav{position:absolute;left:50%;top:158px;transform:translateX(-50%);display:flex;gap:6px;padding:4px;border-radius:40px;border:1px solid var(--line);background:var(--card)}
 .drop-btn{height:28px;padding:0 15px;border-radius:30px;font-family:"Cairo","Inter",sans-serif;font-size:11px;font-weight:700;color:var(--mute)}
 .drop-btn.active{background:var(--ink);color:var(--bg)}
+
 #rail{position:absolute;left:150px;right:150px;top:254px;height:12px;border-radius:6px;background:var(--rail-grad);box-shadow:var(--rail-sh)}
 #rail::before,#rail::after{content:"";position:absolute;top:-9px;width:16px;height:30px;border-radius:5px;background:linear-gradient(90deg,#8d9096,#f3f3f4 45%,#7a7d83)}
 #rail::before{left:-14px}#rail::after{right:-14px}
+
 #rack{position:absolute;left:0;top:210px;width:1500px;height:520px;touch-action:pan-y}
 .g{position:absolute;top:26px;width:289px;height:300px;margin-left:-144.5px;perspective:900px;cursor:pointer;transition:left .75s cubic-bezier(.2,.8,.2,1)}
 .g i{position:absolute;inset:0;background-repeat:no-repeat;transform-origin:50% 4%;transform:rotateY(-74deg);filter:var(--tint,contrast(1)) brightness(.84) drop-shadow(0 18px 18px var(--shadow-a));transition:transform .75s cubic-bezier(.2,.8,.2,1),filter .75s}
 .g.face i{transform:rotateY(0deg);filter:var(--tint,contrast(1)) brightness(1) drop-shadow(0 22px 26px var(--shadow-a))}
+
 #cap{position:absolute;top:548px;transform:translateX(-50%);text-align:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);white-space:nowrap;pointer-events:none;opacity:0;transition:left .75s cubic-bezier(.2,.8,.2,1),opacity .35s}
 #cap b{display:block;color:var(--ink);font-weight:600;margin-bottom:3px}
 #cap .cap-price{font-family:"Cairo","Inter",sans-serif;font-size:12px;font-weight:800;color:var(--red);display:block}
 #cap .cap-meta{font-family:"Cairo","Inter",sans-serif;font-size:10.5px;color:var(--mute)}
 #cap.on{opacity:1}
+
 #avail{position:absolute;left:50%;top:790px;transform:translateX(-50%)}
 #band{position:absolute;left:0;right:0;bottom:0;height:46px;background:var(--red);color:#f1efec;overflow:hidden;display:flex;align-items:center}
 #band>div{display:flex;white-space:nowrap;font-size:13px;font-weight:600;letter-spacing:.14em;animation:marq 22s linear infinite}
 #band span{padding-right:22px}
 @keyframes marq{to{transform:translateX(-50%)}}
+
 #det{position:absolute;inset:0;pointer-events:none;touch-action:pan-y}
 #det .hit{position:absolute;inset:0}
 #big2,#big{position:absolute;left:50%;top:224px;width:473px;height:492px;margin-left:-236.5px;background-repeat:no-repeat;opacity:0}
 #big2{pointer-events:none}#big{transform-origin:50% 4%;filter:var(--tint,contrast(1)) drop-shadow(0 30px 40px var(--big-sh))}
 #loupe{position:absolute;width:170px;height:170px;border-radius:50%;border:2px solid rgba(241,239,236,.82);box-shadow:0 16px 40px rgba(0,0,0,.6);background-repeat:no-repeat;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.88);transition:opacity .16s,transform .16s;filter:var(--tint,contrast(1))}
 #loupe.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
 .arr{position:absolute;top:436px;width:46px;height:46px;border-radius:50%;border:1px solid var(--arr-b);display:grid;place-items:center;opacity:0;transition:opacity .4s .25s,background .2s,color .2s}
 .arr:hover{background:var(--ink);color:var(--bg)}
 #prev{left:calc(50% - 300px)}#next{left:calc(50% + 254px)}
@@ -92,10 +117,10 @@ button{cursor:pointer}
 #close{position:absolute;right:46px;top:46px;opacity:0;transition:opacity .4s .25s}
 body.open .dim{opacity:.12;filter:blur(2px)}body.open .dimmer{opacity:0;pointer-events:none}
 body.open #det,body.open #det button{pointer-events:auto}body.open #info,body.open .arr,body.open #close{opacity:1}
-#fabBar{position:fixed;left:14px;bottom:56px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#fabBar{position:fixed;left:14px;bottom:56px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;z-index:800}
 .fab-btn{height:36px;padding:0 13px;border-radius:40px;border:1px solid var(--pill-b);background:var(--panel);color:var(--ink);font-family:"Cairo","Inter",sans-serif;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .fab-cnt{background:var(--red);color:#fff;border-radius:99px;min-width:19px;height:19px;padding:0 5px;font-size:11px;display:grid;place-items:center}
-#gridOverlay{position:fixed;inset:0;background:var(--bg);font-family:"Cairo","Inter",sans-serif;display:flex;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
+#gridOverlay{position:fixed;inset:0;background:var(--bg);font-family:"Cairo","Inter",sans-serif;display:flex;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s;z-index:850}
 #gridOverlay.show{opacity:1;visibility:visible;pointer-events:auto}
 .mob-bar{display:none;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
 .mob-logo{font-size:32px}.mob-actions{display:flex;gap:6px;align-items:center}
@@ -118,9 +143,9 @@ body.portrait-mob .mob-bar{display:flex}body.portrait-mob .g-close-desk{display:
 .g-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
 .g-price{font-size:12.5px;font-weight:800;color:var(--red)}
 .g-add{padding:5px 11px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:700}
-#drawerMask{position:fixed;inset:0;background:rgba(0,0,0,.58);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#drawerMask{position:fixed;inset:0;background:rgba(0,0,0,.58);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:900}
 #drawerMask.show{opacity:1;visibility:visible}
-#drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--panel);border-left:1px solid var(--line);color:var(--ink);font-family:"Cairo","Inter",sans-serif;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .36s cubic-bezier(.2,.8,.2,1);box-shadow:-24px 0 80px rgba(0,0,0,.45)}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--panel);border-left:1px solid var(--line);color:var(--ink);font-family:"Cairo","Inter",sans-serif;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .36s cubic-bezier(.2,.8,.2,1);box-shadow:-24px 0 80px rgba(0,0,0,.45);z-index:950}
 #drawer.show{transform:translateX(0)}
 .d-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 .d-head h3{font-size:15.5px;font-weight:800}
@@ -172,14 +197,15 @@ input[type=range].d-range::-webkit-slider-thumb{-webkit-appearance:none;width:17
 .adm-preview{max-height:110px;border-radius:10px;margin:8px auto 0;display:block;object-fit:contain}
 .fb-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:700;border:1px solid var(--line)}
 .fb-badge.on{color:var(--green);border-color:var(--green);background:rgba(38,180,130,.1)}
-.d-toast{position:fixed;bottom:64px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--red);color:#fff;padding:9px 18px;border-radius:99px;font-family:"Cairo","Inter",sans-serif;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:all .3s}
+.d-toast{position:fixed;bottom:64px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--red);color:#fff;padding:9px 18px;border-radius:99px;font-family:"Cairo","Inter",sans-serif;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:9990}
 .d-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:720px){
   .fab-btn{height:35px;padding:0 12px;font-size:11.5px}
   #fabBar{bottom:14px;left:50%;transform:translateX(-50%);justify-content:center;width:calc(100% - 20px)}
   body:not(.portrait-mob) #fabBar{bottom:54px;left:8px;transform:none;width:auto}
   .g-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-  .g-pic-wrap{height:165px}.g-pic{width:146px;height:152px}.g-search{width:130px}.d-toast{bottom:62px}
+  .g-pic-wrap{height:165px}.g-pic{width:146px;height:152px}.g-search{width:130px}
+  .d-toast{bottom:62px}
 }
 </style>
 </head>
@@ -256,10 +282,18 @@ input[type=range].d-range::-webkit-slider-thumb{-webkit-appearance:none;width:17
 </aside>
 <div class="d-toast" id="dToast"></div>
 
-<div id="preloader"><div class="pre-box"><div class="pre-logo">Tailoo</div><div class="pre-track"><div class="pre-fill" id="preFill"></div></div><div class="pre-pct" id="prePct">LOADING • 12%</div></div></div>
+<div id="preloader"><div class="pre-box"><div class="pre-logo">Tailoo</div><div class="pre-track"><div class="pre-fill" id="preFill"></div></div><div class="pre-pct" id="prePct">LOADING...</div></div></div>
 
 <script>
-/* رابط Google Apps Script الخاص بك لإرسال الإيميلات مباشرة ومجاناً */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyASdUOOuPn-rf5fi_NRGCsmZd18HFgIHBE",
+  authDomain: "tailoo-e54e1.firebaseapp.com",
+  projectId: "tailoo-e54e1",
+  storageBucket: "tailoo-e54e1.firebasestorage.app",
+  messagingSenderId: "240356455283",
+  appId: "1:240356455283:web:a637d395caeafcd3078b06"
+};
+
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwduTmvnS_w830hlNGZ0sFunGYCiXq-DXJI3edGY5hl_9v7U0uIVnQr-pLxf6yUmXcA0g/exec";
 
 function normWa(num){
@@ -358,7 +392,6 @@ function mergeCustom(){
 }
 mergeCustom();
 
-/* إرسال الإشعارات عبر Google Apps Script إلى بريدك مباشرة */
 async function sendEmailNotify(subject, data){
   try{
     let bodyText = "";
@@ -383,7 +416,7 @@ async function sendEmailNotify(subject, data){
 
 async function testEmailNotify(){
   toast("⏳ جاري إرسال إشعار تجريبي عبر Google...");
-  const res = await sendEmailNotify("اختبار إشعارات متجر Tailoo ✅", {
+  await sendEmailNotify("اختبار إشعارات متجر Tailoo ✅", {
     "الحالة": "الربط مع بريدك يعمل بنجاح 100%!",
     "الوقت": new Date().toLocaleString("ar-IQ"),
     "الرابط": location.href
@@ -518,7 +551,7 @@ function previewFromGrid(d,k){if(isPortraitMobile()){activeDrop=d;ITEMS=DROPS[d]
 function updateBadges(){document.getElementById("bagCount").textContent=cart.reduce((s,i)=>s+i.qty,0);document.getElementById("wishCount").textContent=wish.length}
 function toggleWish(d,k){const i=wish.findIndex(w=>w.d===d&&w.k===k);if(i>=0)wish.splice(i,1);else wish.push({d,k});saveAll();updateBadges();syncWishBtn();if(document.getElementById("gridOverlay").classList.contains("show"))renderGrid();if(document.getElementById("drawer").classList.contains("show")&&drawerMode==="wish")renderDrawer()}
 function toggleWishCurrent(){if(open>=0)toggleWish(activeDrop,open)}
-function toast(m){const t=document.getElementById("dToast");t.textContent=m;t.classList.add("show");clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove("show"),3000)}
+function toast(m){const t=document.getElementById("dToast");t.textContent=m;t.classList.add("show");clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove("show"),3200)}
 function recSize(){const wt=[52,62,72,83,95,110],ht=[160,168,175,182,189,196],mp=(v,t)=>{if(v<=t[0])return 0;if(v>=t[5])return 5;for(let i=0;i<5;i++)if(v>=t[i]&&v<=t[i+1])return i+(v-t[i])/(t[i+1]-t[i]);return 2};return SIZES[Math.max(0,Math.min(5,Math.round(mp(userW,wt)*.68+mp(userH,ht)*.32)))]}
 const govFee=g=>(GOVS.find(x=>x[0]===g)||[0,5000])[1];
 function getTotals(){const cnt=cart.reduce((s,i)=>s+i.qty,0),sub=cart.reduce((s,i)=>{const p=DROPS[i.d]&&DROPS[i.d].items[i.k];return s+(p?p.price*i.qty:0)},0),bundle=cnt>=2?BUNDLE_DISC:0,disc=promoOn?Math.round(sub*(cfg.promoPct/100)/250)*250:0,after=Math.max(0,sub-bundle-disc),ship=sub===0?0:(after>=FREE_SHIP?0:govFee(selGov));return{cnt,sub,bundle,disc,after,ship,total:after+ship}}
@@ -533,7 +566,7 @@ async function adminLogin(e){
   e.preventDefault();if(!fbReady){toast("⚠️ لم يتم ربط Firebase");return}
   const em=document.getElementById("lgEmail").value.trim(),pw=document.getElementById("lgPass").value;
   try{await fbAuth.signInWithEmailAndPassword(em,pw);toast("🔓 تم تسجيل الدخول عبر Firebase")}
-  catch(err){toast("❌ خطأ في الإيميل أو كلمة المرور ("+(err.code||"auth")+")")}
+  catch(err){toast("❌ خطأ في الإيميل أو كلمة المرور")}
 }
 async function adminLogout(){if(fbAuth)await fbAuth.signOut();adminUser=null;renderDrawer();toast("تم تسجيل الخروج")}
 
@@ -574,7 +607,6 @@ async function saveItemPrice(d,k,val){
 }
 async function saveAdminContact(){
   cfg.whatsapp=normWa(document.getElementById("adWa").value);
-  cfg.notifyEmail=document.getElementById("adNotifyEmail").value.trim();
   cfg.location=document.getElementById("adLoc").value.trim();
   cfg.contactEmail=document.getElementById("adEmail").value.trim();
   cfg.hours=document.getElementById("adHrs").value.trim();
@@ -642,7 +674,7 @@ function renderDrawer(){
     }else if(adminTab==="contact"){
       body.innerHTML=aTabs+`
         <div class="d-box" style="display:flex;flex-direction:column;gap:6px">
-          <div class="f-lbl">رقم واتساب استلام الطلبات (يتحول تلقائياً لـ 964)</div>
+          <div class="f-lbl">رقم واتساب استلام الطلبات</div>
           <input class="d-field" id="adWa" value="${normWa(cfg.whatsapp)}" placeholder="9647717535517"/>
           <div class="f-lbl">الموقع / العنوان</div>
           <input class="d-field" id="adLoc" value="${cfg.location}"/>
@@ -654,16 +686,15 @@ function renderDrawer(){
           <input class="d-field" id="adHrs" value="${cfg.hours}"/>
           <div class="f-lbl">نبذة المتجر (About)</div>
           <textarea class="d-field" id="adAbout" rows="3">${cfg.aboutText}</textarea>
-          <input type="hidden" id="adNotifyEmail" value="${cfg.notifyEmail||''}"/><input type="hidden" id="adCode" value="${cfg.promoCode}"/><input type="hidden" id="adPct" value="${cfg.promoPct}"/>
           <button class="d-cta" style="margin-top:6px" onclick="saveAdminContact()">حفظ بيانات التواصل ✓</button>
         </div>`;
     }else{
       body.innerHTML=aTabs+`
         <div class="d-box" style="display:flex;flex-direction:column;gap:8px">
-          <div class="d-lbl"><span>إيميل استقبال إشعارات السلة والطلبات</span></div>
-          <input class="d-field" type="email" id="adNotifyEmail" value="${cfg.notifyEmail||''}" placeholder="aa6588714@gmail.com"/>
-          <button class="g-add" style="padding:8px" onclick="testEmailNotify()">🔔 إرسال إشعار تجريبي إلى بريدك</button>
-          <div style="font-size:10.5px;color:var(--green);line-height:1.5">تم ربط الإشعارات بخوادم Google مباشرة! ستصلك رسائل فورية لكل إضافة للسلة وكل طلب جديد.</div>
+          <div class="d-lbl"><span>إيميل الإشعارات</span><b>Google Apps Script</b></div>
+          <div style="font-size:12px;color:var(--ink);background:var(--panel);padding:8px 10px;border-radius:10px;border:1px solid var(--line);direction:ltr;text-align:left">aa6588714@gmail.com</div>
+          <button class="g-add" style="padding:8px" onclick="testEmailNotify()">🔔 إرسال إشعار تجريبي الآن</button>
+          <div style="font-size:10.5px;color:var(--green);line-height:1.5">الربط مباشر ومفعل 100% بدون وسيط! ستصلك إشعارات السلة والطلبات على جيميل مباشرة.</div>
           <div class="d-lbl" style="margin-top:4px"><span>كود الخصم ونسبته %</span></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><input class="d-field" id="adCode" value="${cfg.promoCode}"/><input class="d-field" id="adPct" type="number" value="${cfg.promoPct}"/></div>
           <input type="hidden" id="adWa" value="${normWa(cfg.whatsapp)}"/><input type="hidden" id="adLoc" value="${cfg.location}"/><input type="hidden" id="adEmail" value="${cfg.contactEmail}"/><input type="hidden" id="adInsta" value="${cfg.instagram||''}"/><input type="hidden" id="adHrs" value="${cfg.hours}"/><input type="hidden" id="adAbout" value="${cfg.aboutText}"/>
@@ -763,11 +794,14 @@ function placeOrder(e){
   lastOrder={code,url,txt};cart=[];promoOn=false;saveAll();updateBadges();renderDrawer();window.open(url,"_blank","noopener");toast(`🎉 ${code}`);
 }
 
-(function runPreloader(){
-  const pre=document.getElementById("preloader"),fillEl=document.getElementById("preFill"),pctEl=document.getElementById("prePct");let prog=12,done=false;
-  const finish=()=>{if(done)return;done=true;clearInterval(iv);fillEl.style.width="100%";pctEl.textContent="READY • 100%";setTimeout(()=>{pre.classList.add("hide");openFromHash()},220)};
-  const iv=setInterval(()=>{if(prog<88){prog+=14;fillEl.style.width=Math.min(88,prog)+"%";pctEl.textContent=`LOADING • ${Math.min(88,prog)}%`}},140);
-  const im=new Image();im.onload=finish;im.onerror=finish;im.src=SHEET;setTimeout(finish,2200);
+/* حل مشكلة الشاشة المعلقة عبر التخطي التلقائي السريع */
+(function safeDismissPreloader(){
+  const pre=document.getElementById("preloader");
+  if(!pre)return;
+  setTimeout(()=>{
+    pre.classList.add("hide");
+    openFromHash();
+  }, 1000);
 })();
 
 applyTheme(localStorage.getItem("tailoo_theme")==="light");
