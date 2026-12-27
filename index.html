@@ -159,6 +159,7 @@ input[type=range].d-range::-webkit-slider-thumb{-webkit-appearance:none;width:17
 .ship-track{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:5px}.ship-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--green))}
 .d-field{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12.5px;outline:none;user-select:text;-webkit-user-select:text}
 .d-field:focus{border-color:var(--red)}
+.f-lbl{font-size:11px;font-weight:700;color:var(--mute);margin-top:4px}
 .pay-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .pay-opt{padding:7px 4px;border-radius:9px;border:1px solid var(--line);font-size:10.5px;font-weight:700;text-align:center;background:var(--panel)}
 .pay-opt.active{border-color:var(--green);color:var(--green);background:rgba(38,180,130,.1)}
@@ -261,6 +262,15 @@ const FIREBASE_CONFIG = {
   appId: "1:240356455283:web:a637d395caeafcd3078b06"
 };
 
+/* تحويل تلقائي لأي رقم عراقي من 07... إلى 9647... */
+function normWa(num){
+  let d=String(num||"").replace(/\D/g,"");
+  if(d.startsWith("00"))d=d.slice(2);
+  if(d.startsWith("07"))d="964"+d.slice(1);
+  else if(d.startsWith("7")&&d.length===10)d="964"+d;
+  return d||"9647717535517";
+}
+
 let fbReady=false,fbAuth=null,fbDb=null,adminUser=null,liveAlerts=[],alertsUnsub=null;
 if(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId){
   try{
@@ -302,11 +312,12 @@ const CLIPS=[
 ];
 
 const DEFAULT_CFG={
-  whatsapp:"9647700000000",promoCode:"TAILOO10",promoPct:10,notifyEmail:"",prices:{},
-  location:"العراق — بغداد (توصيل لكل المحافظات)",contactEmail:"hello@tailoo.shop",hours:"10:00 ص – 11:00 م",instagram:"@tailoo.shop",
+  whatsapp:"9647717535517",promoCode:"TAILOO10",promoPct:10,notifyEmail:"aa6588714@gmail.com",prices:{},
+  location:"العراق — بغداد (توصيل لكل المحافظات)",contactEmail:"aa6588714@gmail.com",hours:"10:00 ص – 11:00 م",instagram:"@tailoo",
   aboutText:"قطع ستريت وير حقيقية بخامات فاخرة من تركيا وإيطاليا والبرتغال واليابان. جميع الأسعار بالدينار العراقي (د.ع) مع خصم باقة القطعتين 10,000 د.ع وتوصيل لجميع محافظات العراق."
 };
 let cfg=Object.assign({},DEFAULT_CFG,JSON.parse(localStorage.getItem("tailoo_cfg")||"{}"));
+cfg.whatsapp=normWa(cfg.whatsapp);
 
 const DEFAULT_DROPS=[
   {slot:108,items:[
@@ -350,23 +361,25 @@ mergeCustom();
 
 async function sendEmailNotify(subject, data){
   const to=(cfg.notifyEmail||cfg.contactEmail||"").trim();
-  if(!to||!to.includes("@"))return false;
+  if(!to||!to.includes("@"))return {ok:false,msg:"لا يوجد بريد إلكتروني"};
   try{
     const r=await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`,{
       method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
       body:JSON.stringify(Object.assign({_subject:subject,_captcha:"false",_template:"table"},data))
     });
-    return r.ok;
-  }catch(_){return false}
+    const j=await r.json().catch(()=>({}));
+    return {ok:r.ok && j.success!=="false", msg:j.message||""};
+  }catch(e){return {ok:false,msg:"تعذر الاتصال بخدمة الإيميل"}}
 }
 async function testEmailNotify(){
   const to=(document.getElementById("adNotifyEmail").value||"").trim();
   if(!to.includes("@")){toast("⚠️ أدخل إيميل صحيح أولاً");return}
   cfg.notifyEmail=to;localStorage.setItem("tailoo_cfg",JSON.stringify(cfg));
   if(fbReady&&adminUser)await fbDb.collection("tailoo_config").doc("main").set(cfg,{merge:true});
-  toast("⏳ جاري إرسال رسالة التفعيل...");
-  const ok=await sendEmailNotify("تفعيل إشعارات Tailoo ✅",{"الرسالة":"تم تفعيل الإشعارات الحقيقية للسلة والطلبات","الوقت":new Date().toLocaleString("ar-IQ")});
-  toast(ok?"✅ تم الإرسال! افتح بريدك واضغط Activate أول مرة":"⚠️ افتح الموقع من GitHub Pages للإرسال");
+  toast("⏳ جاري الإرسال إلى "+to);
+  const res=await sendEmailNotify("تفعيل إشعارات Tailoo ✅",{"الرسالة":"تم تفعيل الإشعارات الحقيقية للسلة والطلبات","الوقت":new Date().toLocaleString("ar-IQ")});
+  if(res.ok)toast("✅ تم الإرسال! افتح بريدك (وSpam) واضغط Activate");
+  else toast("⚠️ "+(res.msg||"تأكد من فتح الموقع من رابط GitHub"));
 }
 
 function startAdminListeners(){
@@ -378,7 +391,14 @@ function startAdminListeners(){
 }
 if(fbReady){
   fbDb.collection("tailoo_config").doc("main").onSnapshot(doc=>{
-    if(doc.exists){Object.assign(cfg,doc.data());localStorage.setItem("tailoo_cfg",JSON.stringify(cfg));applyAllPrices();if(hov>=0)layout();if(open>=0)fill(open);if(document.getElementById("gridOverlay").classList.contains("show"))renderGrid()}
+    if(doc.exists){
+      Object.assign(cfg,doc.data());
+      cfg.whatsapp=normWa(cfg.whatsapp);
+      localStorage.setItem("tailoo_cfg",JSON.stringify(cfg));
+      applyAllPrices();
+      if(hov>=0)layout();if(open>=0)fill(open);
+      if(document.getElementById("gridOverlay").classList.contains("show"))renderGrid();
+    }
   },()=>{});
   fbDb.collection("tailoo_items").onSnapshot(snap=>{
     customItems=snap.docs.map(d=>Object.assign({id:d.id},d.data()));
@@ -489,7 +509,7 @@ function previewFromGrid(d,k){if(isPortraitMobile()){activeDrop=d;ITEMS=DROPS[d]
 function updateBadges(){document.getElementById("bagCount").textContent=cart.reduce((s,i)=>s+i.qty,0);document.getElementById("wishCount").textContent=wish.length}
 function toggleWish(d,k){const i=wish.findIndex(w=>w.d===d&&w.k===k);if(i>=0)wish.splice(i,1);else wish.push({d,k});saveAll();updateBadges();syncWishBtn();if(document.getElementById("gridOverlay").classList.contains("show"))renderGrid();if(document.getElementById("drawer").classList.contains("show")&&drawerMode==="wish")renderDrawer()}
 function toggleWishCurrent(){if(open>=0)toggleWish(activeDrop,open)}
-function toast(m){const t=document.getElementById("dToast");t.textContent=m;t.classList.add("show");clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove("show"),3000)}
+function toast(m){const t=document.getElementById("dToast");t.textContent=m;t.classList.add("show");clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove("show"),3200)}
 function recSize(){const wt=[52,62,72,83,95,110],ht=[160,168,175,182,189,196],mp=(v,t)=>{if(v<=t[0])return 0;if(v>=t[5])return 5;for(let i=0;i<5;i++)if(v>=t[i]&&v<=t[i+1])return i+(v-t[i])/(t[i+1]-t[i]);return 2};return SIZES[Math.max(0,Math.min(5,Math.round(mp(userW,wt)*.68+mp(userH,ht)*.32)))]}
 const govFee=g=>(GOVS.find(x=>x[0]===g)||[0,5000])[1];
 function getTotals(){const cnt=cart.reduce((s,i)=>s+i.qty,0),sub=cart.reduce((s,i)=>{const p=DROPS[i.d]&&DROPS[i.d].items[i.k];return s+(p?p.price*i.qty:0)},0),bundle=cnt>=2?BUNDLE_DISC:0,disc=promoOn?Math.round(sub*(cfg.promoPct/100)/250)*250:0,after=Math.max(0,sub-bundle-disc),ship=sub===0?0:(after>=FREE_SHIP?0:govFee(selGov));return{cnt,sub,bundle,disc,after,ship,total:after+ship}}
@@ -541,10 +561,10 @@ async function saveItemPrice(d,k,val){
     localStorage.setItem("tailoo_cfg",JSON.stringify(cfg));
     if(fbReady&&adminUser)await fbDb.collection("tailoo_config").doc("main").set({prices:cfg.prices},{merge:true});
   }
-  toast("✓ تم تحديث السعر");
+  toast("✓ تم تحديث السعر لكل الزبائن");
 }
 async function saveAdminContact(){
-  cfg.whatsapp=document.getElementById("adWa").value.replace(/\D/g,"")||DEFAULT_CFG.whatsapp;
+  cfg.whatsapp=normWa(document.getElementById("adWa").value);
   cfg.notifyEmail=document.getElementById("adNotifyEmail").value.trim();
   cfg.location=document.getElementById("adLoc").value.trim();
   cfg.contactEmail=document.getElementById("adEmail").value.trim();
@@ -572,7 +592,7 @@ function renderDrawer(){
   }
   if(drawerMode==="contact"){
     title.textContent=tr("contact");
-    body.innerHTML=`<div class="d-box" style="line-height:2;font-size:13.5px"><div>📍 ${cfg.location}</div><div>📱 WhatsApp: <span dir="ltr">+${cfg.whatsapp}</span></div><div>✉️ ${cfg.contactEmail}</div>${cfg.instagram?`<div>📸 ${cfg.instagram}</div>`:""}<div>🕒 ${cfg.hours}</div></div><a class="d-cta wa" href="https://wa.me/${cfg.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>`;
+    body.innerHTML=`<div class="d-box" style="line-height:2;font-size:13.5px"><div>📍 ${cfg.location}</div><div>📱 WhatsApp: <span dir="ltr">+${normWa(cfg.whatsapp)}</span></div><div>✉️ ${cfg.contactEmail}</div>${cfg.instagram?`<div>📸 ${cfg.instagram}</div>`:""}<div>🕒 ${cfg.hours}</div></div><a class="d-cta wa" href="https://wa.me/${normWa(cfg.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>`;
     foot.innerHTML=`<button class="d-cta ghost" onclick="closeDrawer()">${tr("close")}</button>`;return;
   }
 
@@ -612,25 +632,32 @@ function renderDrawer(){
         ${customItems.length?`<div class="d-box">${customItems.map(c=>`<div class="adm-row"><span>${c.name} — <b>${fmt(c.price)}</b></span><button class="g-add" style="background:var(--red);color:#fff" onclick="delCustomGarment('${c.id}')">حذف</button></div>`).join("")}</div>`:""}`;
     }else if(adminTab==="contact"){
       body.innerHTML=aTabs+`
-        <div class="d-box" style="display:flex;flex-direction:column;gap:7px">
-          <input class="d-field" id="adWa" value="${cfg.whatsapp}" placeholder="رقم واتساب بدون +"/>
-          <input class="d-field" id="adLoc" value="${cfg.location}" placeholder="الموقع"/>
-          <input class="d-field" id="adEmail" value="${cfg.contactEmail}" placeholder="بريد التواصل"/>
-          <input class="d-field" id="adInsta" value="${cfg.instagram||''}" placeholder="إنستغرام"/>
-          <input class="d-field" id="adHrs" value="${cfg.hours}" placeholder="أوقات العمل"/>
-          <textarea class="d-field" id="adAbout" rows="3" placeholder="نبذة About">${cfg.aboutText}</textarea>
+        <div class="d-box" style="display:flex;flex-direction:column;gap:6px">
+          <div class="f-lbl">رقم واتساب استلام الطلبات (يتحول تلقائياً لـ 964)</div>
+          <input class="d-field" id="adWa" value="${normWa(cfg.whatsapp)}" placeholder="9647717535517"/>
+          <div class="f-lbl">الموقع / العنوان</div>
+          <input class="d-field" id="adLoc" value="${cfg.location}"/>
+          <div class="f-lbl">إيميل التواصل المعروض للزبائن</div>
+          <input class="d-field" id="adEmail" value="${cfg.contactEmail}"/>
+          <div class="f-lbl">إنستغرام</div>
+          <input class="d-field" id="adInsta" value="${cfg.instagram||''}"/>
+          <div class="f-lbl">أوقات العمل</div>
+          <input class="d-field" id="adHrs" value="${cfg.hours}"/>
+          <div class="f-lbl">نبذة المتجر (About)</div>
+          <textarea class="d-field" id="adAbout" rows="3">${cfg.aboutText}</textarea>
           <input type="hidden" id="adNotifyEmail" value="${cfg.notifyEmail||''}"/><input type="hidden" id="adCode" value="${cfg.promoCode}"/><input type="hidden" id="adPct" value="${cfg.promoPct}"/>
-          <button class="d-cta" onclick="saveAdminContact()">حفظ بيانات التواصل</button>
+          <button class="d-cta" style="margin-top:6px" onclick="saveAdminContact()">حفظ بيانات التواصل ✓</button>
         </div>`;
     }else{
       body.innerHTML=aTabs+`
         <div class="d-box" style="display:flex;flex-direction:column;gap:8px">
           <div class="d-lbl"><span>إيميل استقبال إشعارات السلة والطلبات</span></div>
-          <input class="d-field" type="email" id="adNotifyEmail" value="${cfg.notifyEmail||''}" placeholder="بريدك الإلكتروني"/>
-          <button class="g-add" style="padding:7px" onclick="testEmailNotify()">🔔 إرسال إشعار تجريبي لتفعيل الإيميل</button>
-          <div class="d-lbl" style="margin-top:6px"><span>كود الخصم %</span></div>
+          <input class="d-field" type="email" id="adNotifyEmail" value="${cfg.notifyEmail||''}" placeholder="aa6588714@gmail.com"/>
+          <button class="g-add" style="padding:8px" onclick="testEmailNotify()">🔔 إرسال إشعار تجريبي لتفعيل الإيميل</button>
+          <div style="font-size:10.5px;color:var(--mute);line-height:1.5">مهم: بعد الضغط، افتح بريدك (وافحص Spam) واضغط Activate Form لمرة واحدة فقط لتبدأ الإشعارات بالوصول دائماً.</div>
+          <div class="d-lbl" style="margin-top:4px"><span>كود الخصم ونسبته %</span></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><input class="d-field" id="adCode" value="${cfg.promoCode}"/><input class="d-field" id="adPct" type="number" value="${cfg.promoPct}"/></div>
-          <input type="hidden" id="adWa" value="${cfg.whatsapp}"/><input type="hidden" id="adLoc" value="${cfg.location}"/><input type="hidden" id="adEmail" value="${cfg.contactEmail}"/><input type="hidden" id="adInsta" value="${cfg.instagram||''}"/><input type="hidden" id="adHrs" value="${cfg.hours}"/><input type="hidden" id="adAbout" value="${cfg.aboutText}"/>
+          <input type="hidden" id="adWa" value="${normWa(cfg.whatsapp)}"/><input type="hidden" id="adLoc" value="${cfg.location}"/><input type="hidden" id="adEmail" value="${cfg.contactEmail}"/><input type="hidden" id="adInsta" value="${cfg.instagram||''}"/><input type="hidden" id="adHrs" value="${cfg.hours}"/><input type="hidden" id="adAbout" value="${cfg.aboutText}"/>
           <button class="d-cta" onclick="saveAdminContact()">حفظ الإعدادات في Firebase</button>
         </div>
         <div class="d-box"><div class="d-lbl"><span>تعديل أسعار القطع (د.ع)</span></div>${DROPS.map((dr,d)=>dr.items.map((p,k)=>`<div class="adm-row"><span>${p.name}</span><input type="number" step="500" value="${p.price}" onchange="saveItemPrice(${d},${k},this.value)"/></div>`).join("")).join("")}</div>`;
@@ -700,7 +727,7 @@ function placeOrder(e){
   e.preventDefault();const n=document.getElementById("cName").value.trim(),ph=document.getElementById("cPhone").value.trim(),ad=document.getElementById("cAddr").value.trim(),t=getTotals(),code="TLO-"+Math.floor(10000+Math.random()*90000),when=new Date().toLocaleString("ar-IQ");
   const lines=cart.map(c=>`• ${DROPS[c.d].items[c.k].name} (${c.size}) × ${c.qty} = ${fmt(DROPS[c.d].items[c.k].price*c.qty)}`).join("\n");
   const txt=`طلب جديد من Tailoo 🛍️\nرقم الطلب: ${code}\nالاسم: ${n}\nالهاتف: ${ph}\nالعنوان: ${selGov} — ${ad}\nالدفع: ${payMethod}\n\n${lines}\n\nالخصم: ${fmt(t.bundle+t.disc)}\nالتوصيل: ${t.ship===0?'مجاني':fmt(t.ship)}\nالإجمالي: ${fmt(t.total)}`;
-  const url=`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(txt)}`;
+  const url=`https://wa.me/${normWa(cfg.whatsapp)}?text=${encodeURIComponent(txt)}`;
   if(fbReady){
     fbDb.collection("tailoo_orders").add({code,name:n,phone:ph,gov:selGov,addr:ad,pay:payMethod,items:lines,total:t.total,when,ts:Date.now()}).catch(()=>{});
     fbDb.collection("tailoo_cart_events").add({type:"order",summary:`طلب ${code} — ${n} (${selGov}) — ${fmt(t.total)}`,when,ts:Date.now()}).catch(()=>{});
